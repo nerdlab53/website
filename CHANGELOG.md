@@ -17,7 +17,7 @@ All notable changes to this website are documented in this file.
   - Brought the Jirachi companion indoors across all four scenes.
 
 ### Changed
-- Replaced `cv.pdf` with the updated resume (`himanshu_bhenwal_resume (3).pdf`) and synced current role (Founding ML Systems Engineer & Researcher @ Stealth — world models, simulation, 3D Gaussian splatting, neural rendering, ASR, ML for continual intelligence systems), previous Lead MLE @ PrudentBit role, GGSIPU education details, and updated toolbox across `index.html`, `cv.html`, and Trainer Mode (`research-new.json`).
+- Replaced `cv.pdf` with the latest resume (`himanshu_bhenwal_resume (4).pdf`, including the `cengine` C++20 tensor & autograd engine project) and synced current role (Founding ML Systems Engineer & Researcher @ Stealth — world models, simulation, 3D Gaussian splatting, neural rendering, ASR, ML for continual intelligence systems), previous Lead MLE @ PrudentBit role, GGSIPU education details, and updated toolbox across `index.html`, `cv.html`, and Trainer Mode (`research-new.json`).
 - Rebuilt `blogs/residualstreamsblog/residualstreams.html` with clean semantic HTML instead of the Google Docs export wrapper, fixing inline math images, responsive diagrams, and stripping Google Redirect URLs.
 - Switched `game/scenes/base.js` to read Tiled object properties by name instead of fragile positional indices, and scrubbed 31 leftover Spanish template strings (`text_es`) from the four tilemap JSONs while preserving full attribution in `game/CREDITS.md`.
 
