@@ -14,31 +14,30 @@ export class UniversityScene extends BaseScene {
   create() {
     super.create("UniversityMap");
 
-    // Resize the world and camera bounds
-    this.physics.world.setBounds(0, 0, 1440, 768);
-    this.cameras.main.setBounds(0, 0, 1440, 768);
+    this.player.setTexture("atlas", "ariel-back");
+    this.events.on('wake', () => {
+      this.player.setPosition(this.spawnPoint.x, this.spawnPoint.y);
+      this.player.setTexture("atlas", "ariel-back");
+      if (this.jirachi) this.jirachi.snapToPlayer();
+    }, this);
 
-    // On scene switch (after entering through the door) display the walking UP texture
-    this.events.on('create', () => {this.player.setTexture("atlas", "ariel-back")}, this);
-    this.events.on('wake', () => {this.player.setTexture("atlas", "ariel-back")}, this);
-
-    // Fountain animation
-    this.anims.create({
-      key: "fountain-anim",
-      frames: this.anims.generateFrameNames("anims_ui", {
-        prefix: "fountain.",
-        start: 1,
-        end: 3,
-        zeroPad: 3
-      }),
-      frameRate: 5,
-      repeat: -1
-    });
+    if (!this.anims.exists("fountain-anim")) {
+      this.anims.create({
+        key: "fountain-anim",
+        frames: this.anims.generateFrameNames("anims_ui", {
+          prefix: "fountain.",
+          start: 1,
+          end: 3,
+          zeroPad: 3
+        }),
+        frameRate: 5,
+        repeat: -1
+      });
+    }
     const fountain = this.add.sprite(928, 608, "anims_ui", "fountain.000");
     fountain.playReverse("fountain-anim");
-    // It is sitting exactly on top of the Tiled (fixed) fountain, so no need for a collider
 
-    this.collide_with_world();  // Has to be called after the rest of the colliders are defined
+    this.collide_with_world();
     document.getElementById('loading').style.display = 'none';
   }
 

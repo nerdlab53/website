@@ -1,5 +1,5 @@
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: #0d1730; }
+html, body { margin: 0; height: 100%; background: #0d1322; touch-action: none; }
 
 #loading {
     position: fixed;
@@ -7,53 +7,195 @@ html, body { margin: 0; height: 100%; background: #0d1730; }
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #0d1730;
+    background: #0d1322;
     color: #F4D03F;
     font-family: ui-monospace, monospace;
-    font-size: 14px;
-    letter-spacing: 0.06em;
-    z-index: 50;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    z-index: 80;
 }
 
-/* keep the pixel art / pixel font crisp when the browser scales the canvas
-   (e.g. on retina / HiDPI displays) instead of bilinear-blurring it */
 #game-container canvas {
     display: block;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
 }
 
-/* top-left picture + dropdown menu */
-#game-menu-container { position: fixed; top: 14px; left: 14px; z-index: 60; }
-#pic-circ {
-    width: 54px;
-    height: 54px;
+/* top-left Jirachi portrait + clean dropdown menu */
+#game-menu-container { position: fixed; top: 14px; left: 14px; z-index: 70; }
+
+#pic-btn {
+    padding: 0;
+    border: 0;
+    background: transparent;
     border-radius: 50%;
-    border: 3px solid #F4D03F;
-    object-fit: cover;
     cursor: pointer;
+    display: block;
+}
+
+#pic-btn:focus-visible {
+    outline: 2px solid #8FE0CC;
+    outline-offset: 3px;
+}
+
+#pic-circ {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2.5px solid #F4D03F;
+    object-fit: cover;
+    display: block;
     background: #1B2A4A;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.14s ease;
 }
-#pic-circ:hover { transform: scale(1.05); }
+#pic-btn:hover #pic-circ { transform: scale(1.05); }
 
 #game-menu {
     list-style: none;
     margin: 8px 0 0;
     padding: 6px;
-    min-width: 130px;
+    min-width: 164px;
     background: #FFF8E7;
-    border: 3px solid #181818;
+    border: 2.5px solid #181818;
     box-shadow: 4px 4px 0 #F4D03F;
 }
-#game-menu a {
+
+#game-menu .menu-section {
+    padding: 4px 8px 2px;
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #7c6f4a;
+}
+
+#game-menu .menu-divider {
+    height: 1px;
+    background: #ded4b6;
+    margin: 5px 4px;
+}
+
+#game-menu a,
+#game-menu .warp-btn {
     display: block;
-    padding: 6px 10px;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    padding: 6px 8px;
     color: #1B2A4A;
     text-decoration: none;
     font-family: ui-monospace, monospace;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 12.5px;
+    cursor: pointer;
 }
-#game-menu a:hover { background: #F4D03F; }
-#game-menu .active-link a { color: #9a7b12; }
+
+#game-menu a:hover,
+#game-menu .warp-btn:hover {
+    background: #F4D03F;
+}
+
+#game-menu .warp-btn.active {
+    color: #8f6400;
+}
+
+#game-menu .warp-btn.active::before {
+    content: "▸ ";
+}
+
+/* quiet bottom-right controls hint */
+#controls-hud {
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
+    z-index: 55;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    background: rgba(13, 19, 34, 0.78);
+    border: 1px solid rgba(244, 208, 63, 0.45);
+    border-radius: 5px;
+    color: #e6e1d3;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+}
+
+#controls-close {
+    background: transparent;
+    border: 0;
+    color: #9ca4b8;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 0 2px;
+    line-height: 1;
+}
+
+#controls-close:hover {
+    color: #F4D03F;
+}
+
+/* mobile touch D-pad — touch devices only */
+#touch-dpad {
+    display: none;
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+    z-index: 55;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+}
+
+.dpad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 44px);
+    grid-template-rows: repeat(3, 44px);
+    gap: 4px;
+    pointer-events: auto;
+}
+
+.dpad-btn,
+.dpad-action {
+    border: 2px solid #F4D03F;
+    background: rgba(13, 19, 34, 0.82);
+    color: #FFF8E7;
+    font-family: ui-monospace, monospace;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: auto;
+}
+
+.dpad-btn:active,
+.dpad-action:active {
+    background: #F4D03F;
+    color: #1B2A4A;
+}
+
+.dpad-up    { grid-column: 2; grid-row: 1; }
+.dpad-left  { grid-column: 1; grid-row: 2; }
+.dpad-right { grid-column: 3; grid-row: 2; }
+.dpad-down  { grid-column: 2; grid-row: 3; }
+
+.dpad-action {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border-color: #8FE0CC;
+    color: #8FE0CC;
+    font-size: 17px;
+}
+
+@media (pointer: coarse) {
+    #touch-dpad { display: flex; }
+    #controls-hud { display: none; }
+}

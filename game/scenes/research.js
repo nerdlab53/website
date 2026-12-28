@@ -14,15 +14,15 @@ export class ResearchScene extends BaseScene {
   create() {
     super.create("ResearchMap");
 
-    // Resize the world and camera bounds
-    this.physics.world.setBounds(0, 0, 960, 768);
-    this.cameras.main.setBounds(0, 0, 960, 768);
+    // Face up immediately on entry and always reset to spawn when re-entering
+    this.player.setTexture("atlas", "ariel-back");
+    this.events.on('wake', () => {
+      this.player.setPosition(this.spawnPoint.x, this.spawnPoint.y);
+      this.player.setTexture("atlas", "ariel-back");
+      if (this.jirachi) this.jirachi.snapToPlayer();
+    }, this);
 
-    // On scene switch (after entering through the door) display the walking UP texture
-    this.events.on('create', () => {this.player.setTexture("atlas", "ariel-back")}, this);
-    this.events.on('wake', () => {this.player.setTexture("atlas", "ariel-back")}, this);
-
-    this.collide_with_world();  // Has to be called after the rest of the colliders are defined
+    this.collide_with_world();
     document.getElementById('loading').style.display = 'none';
   }
 

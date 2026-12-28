@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>himanshu — trainer mode</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Trainer Mode — Himanshu Bhenwal</title>
+    <meta name="description" content="Explore Himanshu Bhenwal's site as a playable Pokémon-style Jirachi world." />
+    <meta name="theme-color" content="#0d1322" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="icon" type="image/webp" href="../jirachi.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,21 +14,46 @@
     <style>body { overflow: hidden; margin: 0; }</style>
 </head>
 <body>
-    <div id="loading">
+    <div id="loading" role="status" aria-live="polite">
         <div id="loading-wrapper"><span>Loading Jirachi Route…</span></div>
     </div>
+
     <div id="game-container"></div>
+
     <div id="game-menu-container">
-        <img id="pic-circ" src="../jirachi.webp" alt="menu" title="menu" />
-        <ul id="game-menu" style="display: none">
-            <li class="active-link"><a class="game-menu-link" href="#">Quest</a></li>
-            <li><a class="game-menu-link" href="../index.html">Home</a></li>
-            <li><a class="game-menu-link" href="../cv.html">CV / Resume</a></li>
-            <li><a class="game-menu-link" href="../posts.html">Blogs</a></li>
-            <li><a class="game-menu-link" href="https://github.com/nerdlab53">GitHub</a></li>
+        <button id="pic-btn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="game-menu">
+            <img id="pic-circ" src="../jirachi.webp" alt="" />
+        </button>
+        <ul id="game-menu" style="display: none" role="menu">
+            <li class="menu-section" role="presentation">Warp</li>
+            <li role="none"><button type="button" class="warp-btn active" data-scene="OverworldScene">Route</button></li>
+            <li role="none"><button type="button" class="warp-btn" data-scene="ResearchScene">About (Center)</button></li>
+            <li role="none"><button type="button" class="warp-btn" data-scene="SoftwareScene">Projects (Mart)</button></li>
+            <li role="none"><button type="button" class="warp-btn" data-scene="UniversityScene">Skills (Gym)</button></li>
+            <li class="menu-divider" role="separator"></li>
+            <li class="menu-section" role="presentation">Site</li>
+            <li role="none"><a class="game-menu-link" role="menuitem" href="../index.html">Home</a></li>
+            <li role="none"><a class="game-menu-link" role="menuitem" href="../posts.html">Blogs</a></li>
+            <li role="none"><a class="game-menu-link" role="menuitem" href="../cv.html">CV</a></li>
         </ul>
     </div>
-    <script src="//cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
+
+    <div id="controls-hud" aria-label="Game controls">
+        <span>WASD / click to walk &middot; ENTER at ! &middot; M music</span>
+        <button id="controls-close" type="button" aria-label="Hide controls hint" title="Hide">×</button>
+    </div>
+
+    <div id="touch-dpad" aria-label="Touch controls">
+        <div class="dpad-grid">
+            <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Walk up">▲</button>
+            <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Walk left">◀</button>
+            <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Walk right">▶</button>
+            <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Walk down">▼</button>
+        </div>
+        <button type="button" id="touch-action" class="dpad-action" aria-label="Interact / Confirm">A</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
     <script src="./index.js" type="module"></script>
 </body>
 </html>

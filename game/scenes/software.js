@@ -14,45 +14,46 @@ export class SoftwareScene extends BaseScene {
   create() {
     super.create("SoftwareMap");
 
-    // Resize the world and camera bounds
-    this.physics.world.setBounds(0, 0, 960, 768);
-    this.cameras.main.setBounds(0, 0, 960, 768);
+    this.player.setTexture("atlas", "ariel-back");
+    this.events.on('wake', () => {
+      this.player.setPosition(this.spawnPoint.x, this.spawnPoint.y);
+      this.player.setTexture("atlas", "ariel-back");
+      if (this.jirachi) this.jirachi.snapToPlayer();
+    }, this);
 
-    // On scene switch (after entering through the door) display the walking UP texture
-    this.events.on('create', () => {this.player.setTexture("atlas", "ariel-back")}, this);
-    this.events.on('wake', () => {this.player.setTexture("atlas", "ariel-back")}, this);
-
-    // Small computer animation
-    this.anims.create({
-      key: "smallcomputer-anim",
-      frames: this.anims.generateFrameNames("anims_ui", {
-        prefix: "comput2.",
-        start: 0,
-        end: 1,
-        zeroPad: 3
-      }),
-      frameRate: 2,
-      repeat: -1
-    });
+    if (!this.anims.exists("smallcomputer-anim")) {
+      this.anims.create({
+        key: "smallcomputer-anim",
+        frames: this.anims.generateFrameNames("anims_ui", {
+          prefix: "comput2.",
+          start: 0,
+          end: 1,
+          zeroPad: 3
+        }),
+        frameRate: 2,
+        repeat: -1
+      });
+    }
     const computer = this.add.sprite(880, 80, "anims_ui", "comput2.000");
     computer.play("smallcomputer-anim");
 
-    // Big computer animation
-    this.anims.create({
-      key: "bigcomputer-anim",
-      frames: this.anims.generateFrameNames("anims_ui", {
-        prefix: "comput.",
-        start: 0,
-        end: 1,
-        zeroPad: 3
-      }),
-      frameRate: 2,
-      repeat: -1
-    });
+    if (!this.anims.exists("bigcomputer-anim")) {
+      this.anims.create({
+        key: "bigcomputer-anim",
+        frames: this.anims.generateFrameNames("anims_ui", {
+          prefix: "comput.",
+          start: 0,
+          end: 1,
+          zeroPad: 3
+        }),
+        frameRate: 2,
+        repeat: -1
+      });
+    }
     const bigcomputer = this.add.sprite(528, 80, "anims_ui", "comput.000");
     bigcomputer.play("bigcomputer-anim");
 
-    this.collide_with_world();  // Has to be called after the rest of the colliders are defined
+    this.collide_with_world();
     document.getElementById('loading').style.display = 'none';
   }
 

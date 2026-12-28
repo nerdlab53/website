@@ -4,333 +4,263 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>>> hello</title>
+    <title>A dummy's questions on the road to mech interp — Himanshu Bhenwal</title>
+    <meta name="description"
+        content="Beginner questions worked through while learning mechanistic interpretability — activation vector spaces, polysemantic neurons, bigrams, skip-trigrams, QK/OV circuits, and no privileged basis.">
+    <meta name="theme-color" content="#0e0e10">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-    <link rel="icon" type="image/png" href="maneki-neko.png">
+    <link rel="icon" type="image/jpeg" href="twitter_pfp.jpg">
     <script>
         (function () {
             try { var t = localStorage.getItem('site-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { }
             if (window.self !== window.top) document.documentElement.classList.add('embedded');
         })();
     </script>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
-        /* Themed to the shared Jirachi palette; boxes below build on .article. */
-        .example-section,
-        .explanation-section,
-        .circuit-explanation,
-        .example-box,
+        .note-block,
         .math-formula {
-            background: var(--bg-soft);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1.2rem 1.4rem;
-            margin: 1.4rem 0;
+            background: var(--bg-subtle);
+            border-left: 2px solid var(--rule-strong);
+            padding: 1rem 1.25rem;
+            margin: 1.25rem 0;
         }
-
-        .explanation-section > div {
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 1.2rem;
-            margin-bottom: 1.2rem;
-        }
-
-        .explanation-section > div:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .question {
-            background: var(--bg-card);
-            border-left: 4px solid var(--accent);
-            border-radius: 0 6px 6px 0;
-            padding: 0.8rem 1rem;
-            margin: 1rem 0;
-            font-style: italic;
-            color: var(--muted);
-        }
-
-        .article strong { color: var(--accent-soft); }
-        .example-box h6 { color: var(--accent-soft); margin-top: 0; }
-
+        .math-formula { overflow-x: auto; }
+        .note-block h3, .note-block h4, .note-block h5 { margin-top: 0.4em; }
         .MathJax { color: var(--text) !important; }
         .math-formula .MathJax_CHTML { background-color: transparent !important; }
     </style>
 </head>
 
 <body>
-    <nav class="site-nav">
-        <a href="./index.html">home</a>
-        <a href="./cv.html">cv</a>
-        <a href="./posts.html">blogs</a>
-        <a href="./reading.html">reading</a>
-        <span class="spacer"></span>
-        <a href="https://github.com/nerdlab53">github</a>
-        <a href="https://x.com/retr0jirachi">twitter</a>
-        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle light or dark theme"
-            title="Toggle theme">🌙</button>
-    </nav>
-    <article class="article">
-    <img src="_ (3).jpeg" alt="P3">
-    <br>
-    <h2>a dummys questions on the road to mech interp proficiency</h2>
-    <hr>
-    <h3><b>1. what is meant by the vector space of neuron activations in circuits?</b></h3>
-    <p><small>>the vector space of neuron activations refers to the mathematical representation of the activations of
-            neurons in a neural network layer as vectors. <br>
-            >sub points: <br>
-            1. each neuron in the layer can be thought of as a basis direction in the vector space of the activations
-            for that layer.
-            Activation → Scalar → Set(Activations) forms → Vector. <br>
-            2. any direction in the activation space can be represented as a linear combination of the basis directions
-            (individual neurons). So the vector space spans all possible activation patterns of the neurons. <br>
-            3. directions often correspond to meaningful features that respond to properties of the input. (e.g curves,
-            textures).</p>
-    <hr>
-    <h3><b>2. how do the polysemantic neurons affect the vector space of neuron activations?</b></h3>
-    <p>>polysemantic neurons influence the vector space of neuron activations by representing multiple features (which
-        can even be unrelated features) within a single neuron. <br>
-        it complicates the interpretation of neural networks as well as affect how they are organized and represented in
-        the activation space. <br>
-        1.they do not correspond to unique features; instead they activate for a mixture of unrelated features. making
-        the activation space a collection which can have distinct directions as well as rather a more complex structure
-        in which multiple features can overlap within the same neuron <br>
-        2.polysemanticity is more prevalent for less important features, which may be represented by fewer dimensions in
-        the embedding space. this leads to a situation where the vector space is not fully utilized for distinct
-        features, resulting in a less interpretable structure. <br>
-        3.in datasets with correlated features, neural networks may opt to represent these features with a single neuron
-        rather than separate neurons. this will complicate the interpretation of activation space.</p>
-    <hr>
-    <h3><b>3. explain bigrams and skip-trigrams</b></h3>
-    <p>
-    <div class="example-section">
-        <h3>Example Corpus</h3>
-        <p>Consider the following three sentences:</p>
-        <ol>
-            <li>"I love programming."</li>
-            <li>"Programming is fun."</li>
-            <li>"I love fun."</li>
-        </ol>
+    <div id="reading-progress-top" class="reading-progress-top" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">skip to content</a>
 
-        <h3>Step 1: Extract Bigrams</h3>
-        <p>From the corpus, we can extract the bigrams as follows:</p>
-        <ul>
-            <li>From "I love programming":
-                <ul>
-                    <li>(I, love)</li>
-                    <li>(love, programming)</li>
-                </ul>
-            </li>
-            <li>From "Programming is fun":
-                <ul>
-                    <li>(Programming, is)</li>
-                    <li>(is, fun)</li>
-                </ul>
-            </li>
-            <li>From "I love fun":
-                <ul>
-                    <li>(I, love)</li>
-                    <li>(love, fun)</li>
-                </ul>
-            </li>
-        </ul>
+    <div class="page">
+        <nav class="top-nav" aria-label="Main navigation">
+            <a class="brand" href="./index.html">himanshu bhenwal</a>
+            <div class="nav-items">
+                <a href="./index.html">home</a>
+                <a href="./posts.html" class="active" aria-current="page">blogs</a>
+                <a href="./cv.html">cv</a>
+                <a href="./game/">trainer</a>
+                <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch to light theme">light</button>
+            </div>
+        </nav>
 
-        <table class="math-table">
-            <tr>
-                <th>Bigram</th>
-                <th>Count</th>
-            </tr>
-            <tr>
-                <td>(I, love)</td>
-                <td>2</td>
-            </tr>
-            <tr>
-                <td>(love, programming)</td>
-                <td>1</td>
-            </tr>
-            <tr>
-                <td>(Programming, is)</td>
-                <td>1</td>
-            </tr>
-            <tr>
-                <td>(is, fun)</td>
-                <td>1</td>
-            </tr>
-            <tr>
-                <td>(love, fun)</td>
-                <td>1</td>
-            </tr>
-        </table>
+        <main id="main">
+            <article class="article">
+                <header class="article-head">
+                    <h1>A dummy&rsquo;s questions on the road to mech interp proficiency</h1>
+                    <p class="article-date">2024 &middot; ~10 min read</p>
+                </header>
 
-        <h3>Step 2: Calculate Bigram Probabilities</h3>
-        <p>Using Maximum Likelihood Estimation (MLE), we calculate the probabilities:</p>
-        <div class="math-formula">
-            \[P(love | I) = \frac{C(I, love)}{C(I)} = \frac{2}{2} = 1.0\]
-            \[P(programming | love) = \frac{C(love, programming)}{C(love)} = \frac{1}{3} \approx 0.33\]
-            \[P(is | Programming) = \frac{C(Programming, is)}{C(Programming)} = \frac{1}{1} = 1.0\]
-            \[P(fun | is) = \frac{C(is, fun)}{C(is)} = \frac{1}{1} = 1.0\]
-            \[P(fun | love) = \frac{C(love, fun)}{C(love)} = \frac{1}{3} \approx 0.33\]
-        </div>
+                <figure class="diagram-figure">
+                    <img src="_ (3).jpeg" alt="Pixel-art classroom illustration">
+                </figure>
 
-        <h3>Step 3: Extract Skip Trigrams</h3>
-        <!-- Similar formatting for the skip trigrams section -->
-        <table class="math-table">
-            <tr>
-                <th>Skip Trigram</th>
-                <th>Count</th>
-            </tr>
-            <tr>
-                <td>(I, programming)</td>
-                <td>1</td>
-            </tr>
-            <tr>
-                <td>(Programming, fun)</td>
-                <td>1</td>
-            </tr>
-            <tr>
-                <td>(I, fun)</td>
-                <td>1</td>
-            </tr>
-        </table>
+                <details class="article-toc" open>
+                    <summary>contents</summary>
+                    <ol>
+                        <li><a href="#q1">Vector space of neuron activations in circuits</a></li>
+                        <li><a href="#q2">How polysemantic neurons affect activation space</a></li>
+                        <li><a href="#q3">Bigrams and skip-trigrams</a></li>
+                        <li><a href="#q4">QK and OV circuits in attention heads</a></li>
+                        <li><a href="#q5">Why the residual stream has no privileged basis</a></li>
+                    </ol>
+                </details>
 
-        <h3>Step 4: Calculate Skip Trigram Probabilities</h3>
-        <div class="math-formula">
-            \[P(programming | I) = \frac{C(I, programming)}{C(I)} = \frac{1}{2} = 0.5\]
-            \[P(fun | I) = \frac{C(I, fun)}{C(I)} = \frac{1}{2} = 0.5\]
-            \[P(fun | Programming) = \frac{C(Programming, fun)}{C(Programming)} = \frac{1}{1} = 1.0\]
-        </div>
-    </div>
-    </p>
-    <hr>
-    <div class="explanation-section">
-        <h3>4. Explain the claims using examples:</h3>
-        <blockquote class="question">
-            "Attention heads can be understood as having two largely independent computations: a QK ("query-key")
-            circuit which computes the attention pattern, and an OV ("output-value") circuit which computes how each
-            token affects the output if attended to."
-        </blockquote>
-        <img src="./mech interp images/attention calculation.png" alt="">
-        <div class="content">
-            <p class="intro">
-                The claims regarding attention heads in transformers can be understood through the concepts of QK
-                (query-key) circuits and OV (output-value) circuits. Each of these circuits plays a distinct role in the
-                attention mechanism, which is fundamental to how transformers process information.
-            </p>
+                <section id="q1">
+                    <h2>1. What is meant by the vector space of neuron activations in circuits?</h2>
+                    <p>The vector space of neuron activations refers to the mathematical representation of the
+                        activations of neurons in a neural network layer as vectors.</p>
+                    <ol>
+                        <li>Each neuron in the layer can be thought of as a basis direction in the vector space of the
+                            activations for that layer: <code>Activation &rarr; Scalar &rarr; Set(Activations) &rarr; Vector</code>.</li>
+                        <li>Any direction in the activation space can be represented as a linear combination of the
+                            basis directions (individual neurons). So the vector space spans all possible activation
+                            patterns of the neurons.</li>
+                        <li>Directions often correspond to meaningful features that respond to properties of the input
+                            (e.g., curves, textures).</li>
+                    </ol>
+                </section>
 
-            <section class="concept-block">
-                <h4>Understanding QK and OV Circuits</h4>
+                <section id="q2">
+                    <h2>2. How do polysemantic neurons affect the vector space of neuron activations?</h2>
+                    <p>Polysemantic neurons influence the vector space of neuron activations by representing multiple
+                        features (which can even be unrelated) within a single neuron. This complicates interpreting
+                        neural networks and affects how features are organized in activation space:</p>
+                    <ol>
+                        <li>They do not correspond to unique features; instead they activate for a mixture of unrelated
+                            features, creating a more complex structure where multiple features overlap within the same
+                            neuron.</li>
+                        <li>Polysemanticity is more prevalent for less important features, which may be represented by
+                            fewer dimensions in the embedding space, resulting in a less directly interpretable basis.</li>
+                        <li>In datasets with correlated features, neural networks may opt to represent them with a
+                            single neuron rather than separate neurons, further complicating interpretation.</li>
+                    </ol>
+                </section>
 
-                <div class="circuit-explanation">
-                    <h5>1. QK Circuit</h5>
-                    <p>The QK circuit is responsible for computing the <strong>attention pattern</strong>. It determines
-                        how much focus one token should place on another token in the input sequence. This is done by
-                        calculating the dot product between query vectors (Q) and key vectors (K). The resulting scores
-                        indicate the strength of attention that should be applied to each token.</p>
+                <section id="q3">
+                    <h2>3. Explain bigrams and skip-trigrams</h2>
+                    <div class="note-block">
+                        <h3>Example Corpus</h3>
+                        <p>Consider the following three sentences:</p>
+                        <ol>
+                            <li>&ldquo;I love programming.&rdquo;</li>
+                            <li>&ldquo;Programming is fun.&rdquo;</li>
+                            <li>&ldquo;I love fun.&rdquo;</li>
+                        </ol>
 
-                    <div class="example-box">
-                        <h6>Example:</h6>
+                        <h3>Step 1: Extract Bigrams</h3>
                         <ul>
-                            <li>Consider a sentence: "The cat sat on the mat."</li>
-                            <li>Suppose we have a query vector for "cat" and key vectors for all tokens.</li>
-                            <li>The QK circuit computes the attention scores between "cat" and all other tokens,
-                                determining which tokens "cat" should attend to based on their relevance.</li>
+                            <li>From &ldquo;I love programming&rdquo;: (I, love), (love, programming)</li>
+                            <li>From &ldquo;Programming is fun&rdquo;: (Programming, is), (is, fun)</li>
+                            <li>From &ldquo;I love fun&rdquo;: (I, love), (love, fun)</li>
+                        </ul>
+
+                        <table>
+                            <thead>
+                                <tr><th>Bigram</th><th>Count</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>(I, love)</td><td>2</td></tr>
+                                <tr><td>(love, programming)</td><td>1</td></tr>
+                                <tr><td>(Programming, is)</td><td>1</td></tr>
+                                <tr><td>(is, fun)</td><td>1</td></tr>
+                                <tr><td>(love, fun)</td><td>1</td></tr>
+                            </tbody>
+                        </table>
+
+                        <h3>Step 2: Bigram Probabilities (MLE)</h3>
+                        <div class="math-formula">
+                            \[P(\text{love} \mid \text{I}) = \frac{C(\text{I}, \text{love})}{C(\text{I})} = \frac{2}{2} = 1.0\]
+                            \[P(\text{programming} \mid \text{love}) = \frac{C(\text{love}, \text{programming})}{C(\text{love})} = \frac{1}{3} \approx 0.33\]
+                            \[P(\text{is} \mid \text{Programming}) = \frac{C(\text{Programming}, \text{is})}{C(\text{Programming})} = \frac{1}{1} = 1.0\]
+                            \[P(\text{fun} \mid \text{is}) = \frac{C(\text{is}, \text{fun})}{C(\text{is})} = \frac{1}{1} = 1.0\]
+                            \[P(\text{fun} \mid \text{love}) = \frac{C(\text{love}, \text{fun})}{C(\text{love})} = \frac{1}{3} \approx 0.33\]
+                        </div>
+
+                        <h3>Step 3: Extract Skip-Trigrams</h3>
+                        <table>
+                            <thead>
+                                <tr><th>Skip-Trigram</th><th>Count</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>(I, programming)</td><td>1</td></tr>
+                                <tr><td>(Programming, fun)</td><td>1</td></tr>
+                                <tr><td>(I, fun)</td><td>1</td></tr>
+                            </tbody>
+                        </table>
+
+                        <h3>Step 4: Skip-Trigram Probabilities</h3>
+                        <div class="math-formula">
+                            \[P(\text{programming} \mid \text{I}) = \frac{C(\text{I}, \text{programming})}{C(\text{I})} = \frac{1}{2} = 0.5\]
+                            \[P(\text{fun} \mid \text{I}) = \frac{C(\text{I}, \text{fun})}{C(\text{I})} = \frac{1}{2} = 0.5\]
+                            \[P(\text{fun} \mid \text{Programming}) = \frac{C(\text{Programming}, \text{fun})}{C(\text{Programming})} = \frac{1}{1} = 1.0\]
+                        </div>
+                    </div>
+                </section>
+
+                <section id="q4">
+                    <h2>4. Explain QK and OV circuits using examples</h2>
+                    <blockquote>
+                        &ldquo;Attention heads can be understood as having two largely independent computations: a QK
+                        (&lsquo;query-key&rsquo;) circuit which computes the attention pattern, and an OV
+                        (&lsquo;output-value&rsquo;) circuit which computes how each token affects the output if
+                        attended to.&rdquo;
+                    </blockquote>
+
+                    <figure class="diagram-figure">
+                        <img src="./mech interp images/attention calculation.png"
+                            alt="Diagram showing QK and OV circuit computations inside an attention head">
+                    </figure>
+
+                    <p>Each of these circuits plays a distinct role in the attention mechanism:</p>
+
+                    <h3>QK Circuit</h3>
+                    <p>The QK circuit computes the <strong>attention pattern</strong> &mdash; how much focus one token
+                        places on another in the sequence via the dot product between query vectors (Q) and key vectors
+                        (K).</p>
+                    <div class="note-block">
+                        <h4>Example</h4>
+                        <ul>
+                            <li>Consider the sentence: &ldquo;The cat sat on the mat.&rdquo;</li>
+                            <li>Given a query vector for &ldquo;cat&rdquo; and key vectors for all tokens, the QK
+                                circuit scores which tokens &ldquo;cat&rdquo; should attend to based on relevance.</li>
                         </ul>
                     </div>
-                </div>
 
-                <div class="circuit-explanation">
-                    <h5>2. OV Circuit</h5>
-                    <p>The OV circuit computes how each token's value vector (V) contributes to the final output if
-                        attended to. After determining which tokens are attended to via the QK circuit, the OV circuit
-                        aggregates these contributions to produce the final output vector.</p>
-
-                    <div class="example-box">
-                        <h6>Example:</h6>
+                    <h3>OV Circuit</h3>
+                    <p>The OV circuit computes how each attended token&rsquo;s value vector (V) contributes to the final
+                        output. Once QK decides where to attend, OV aggregates those weighted value vectors into an
+                        updated representation.</p>
+                    <div class="note-block">
+                        <h4>Example</h4>
                         <ul>
-                            <li>Continuing with our previous example, if "cat" attends to "the" and "sat," the OV
-                                circuit will combine their value vectors based on the attention scores computed by the
-                                QK circuit.</li>
-                            <li>This combination yields a new representation that reflects the context of "cat" within
-                                the sentence.</li>
+                            <li>If &ldquo;cat&rdquo; attends to &ldquo;the&rdquo; and &ldquo;sat&rdquo;, the OV circuit
+                                combines their value vectors according to the QK attention weights, producing a new
+                                representation reflecting &ldquo;cat&rdquo; in context.</li>
                         </ul>
                     </div>
-                </div>
-            </section>
-        </div>
-    </div>
-    <div>
-        <h3>5. what is meant by the following claim?</h3>
-        <blockquote class="question">"One basic consequence is that the residual stream doesn't have a "privileged
-            basis"; we could rotate it by rotating all the matrices interacting with it, without changing model
-            behavior."</blockquote>
-        <div class="content">
-            <div class="intro">
-                <div class="explanation-section">
-                    <h4>Understanding the Residual Stream</h4>
-                    <p>The claim that "the residual stream doesn't have a 'privileged basis'; we could rotate it by
-                        rotating all the matrices interacting with it, without changing model behavior" refers to the
-                        flexibility and independence of the residual stream in transformer architectures. Here’s a
-                        breakdown of what this means, along with examples for clarity.</p>
-                    <p>The residual stream in transformer models acts as a shared memory between layers, where:</p>
+                </section>
+
+                <section id="q5">
+                    <h2>5. What is meant by &ldquo;no privileged basis&rdquo; in the residual stream?</h2>
+                    <blockquote>
+                        &ldquo;One basic consequence is that the residual stream doesn&rsquo;t have a &lsquo;privileged
+                        basis&rsquo;; we could rotate it by rotating all the matrices interacting with it, without
+                        changing model behavior.&rdquo;
+                    </blockquote>
+
+                    <p>The residual stream acts as shared memory between layers:</p>
+                    <div class="math-formula">
+                        <h4>Reading from the residual stream</h4>
+                        \[\text{Output} = W \cdot \text{ResidualStream}\]
+                        <h4>Writing to the residual stream</h4>
+                        \[\text{NewResidualStream} = \text{PreviousResidualStream} + \text{Output}\]
+                    </div>
+
+                    <p>Because individual coordinates carry no inherent meaning, any full-rank linear transformation
+                        (such as a rotation) can be applied consistently without changing model behavior.</p>
 
                     <div class="math-formula">
-                        <h5>Reading from the Residual Stream:</h5>
-                        \[ Output = W \cdot ResidualStream \]
-                        <p>where W is a weight matrix</p>
-
-                        <h5>Writing to the Residual Stream:</h5>
-                        \[ NewResidualStream = PreviousResidualStream + Output \]
-                    </div>
-
-                    <h4>The "No Privileged Basis" Concept</h4>
-                    <p>The claim means that the residual stream's coordinate system is arbitrary and can be transformed
-                        without affecting the model's behavior.</p>
-
-                    <div class="example-box">
-                        <h5>Key Properties:</h5>
-                        <ul>
-                            <li>Arbitrary Basis: Individual coordinates have no inherent meaning</li>
-                            <li>Rotational Freedom: Any full-rank linear transformation can be applied</li>
-                        </ul>
-                    </div>
-
-                    <div class="math-formula">
-                        <h5>Example: 2D Rotation</h5>
-                        <p>For a residual stream vector \( r=[x,y] \) and rotation matrix R:</p>
+                        <h4>Example: 2D Rotation</h4>
+                        <p>For a residual stream vector \( r = [x, y] \) and rotation matrix \(R\):</p>
                         \[ R = \begin{bmatrix}
                         \cos(\theta) & -\sin(\theta) \\
                         \sin(\theta) & \cos(\theta)
                         \end{bmatrix} \]
-
-                        <p>The transformation:</p>
-                        \[ r' = R \cdot r \]
-                        \[ W' = R^{-1}W \]
+                        \[ r' = R \cdot r, \qquad W' = W R^{-1} \]
                     </div>
 
-                    <h4>Implications</h4>
-                    <div class="example-box">
-                        <ul>
-                            <li><strong>Model Consistency:</strong> Behavior remains unchanged with uniform
-                                transformations</li>
-                            <li><strong>Interpretability:</strong> Dimension importance comes from training, not
-                                inherent properties</li>
-                            <li><strong>Feature Representation:</strong> Allows flexible exploration of internal
-                                representations</li>
-                        </ul>
-                    </div>
-                </div>
+                    <ul>
+                        <li><strong>Model consistency:</strong> Behavior remains unchanged under uniform basis
+                            transformations.</li>
+                        <li><strong>Interpretability:</strong> Direction meaning emerges from training, not from axis
+                            alignment.</li>
+                        <li><strong>Feature representation:</strong> Features can live along arbitrary directions in
+                            residual space.</li>
+                    </ul>
+                </section>
 
-            </div>
-        </div>
+                <nav class="article-nav reader-hide" aria-label="Article navigation">
+                    <a href="./blogs/residualstreamsblog/residualstreams.html">&larr; residual streams in transformer models</a>
+                    <a href="./blogs/graduating.html">i&rsquo;ll be graduating soon &rarr;</a>
+                </nav>
+            </article>
+        </main>
 
+        <footer class="site-footer">
+            <p><a href="./posts.html">&larr; all writing</a></p>
+            <p><a href="./index.html">home</a></p>
+        </footer>
     </div>
-    </article>
-    <hr class="reader-hide">
-    <footer class="site-footer">
-        <p><a href="./posts.html">>> back to blogs</a></p>
-    </footer>
+
     <script src="theme.js" defer></script>
 </body>
 

@@ -3,15 +3,10 @@ import {ResearchScene} from "./scenes/research.js";
 import {UniversityScene} from "./scenes/university.js";
 import {SoftwareScene} from "./scenes/software.js";
 
-// ---------------------------------------------------------------------------
-// GAME
 const config = {
-  // Canvas (not WebGL): deterministic pixel rendering with no bilinear blur on
-  // every GPU. Readable text uses Phaser.Text in the Press Start 2P web font
-  // (real fill color) rather than the opaque bitmap atlas, which can't be tinted
-  // here. Plenty fast for a small tile game.
   type: Phaser.CANVAS,
   parent: "game-container",
+  backgroundColor: "#0d1322",
   pixelArt: true,
   autoRound: true,
   scale: {
@@ -27,12 +22,13 @@ const config = {
   scene: [OverworldScene, ResearchScene, UniversityScene, SoftwareScene]
 };
 
-// Boot only after the Press Start 2P web font is ready, so text created at scene
-// start (sign/linkpost labels) renders in the pixel font, not a fallback.
+let gameInstance = null;
+
 function boot() {
-  const game = new Phaser.Game(config);
+  gameInstance = new Phaser.Game(config);
+  window.__game = gameInstance;
   window.addEventListener("resize", () => {
-    game.scale.resize(window.innerWidth, window.innerHeight);
+    gameInstance.scale.resize(window.innerWidth, window.innerHeight);
   });
 }
 
@@ -43,16 +39,83 @@ if (document.fonts && document.fonts.load) {
 }
 
 // ---------------------------------------------------------------------------
-// TOP-LEFT PICTURE + MENU (leave the game / jump to a site page)
-// window.mouseOverMenu is read in base.js so clicking the menu doesn't move the player.
-const pic = document.getElementById("pic-circ");
+// TOP-LEFT MENU (with fast-travel warp), CONTROLS HINT & TOUCH D-PAD
+const picBtn = document.getElementById("pic-btn");
 const menu = document.getElementById("game-menu");
+const controlsHud = document.getElementById("controls-hud");
+const controlsClose = document.getElementById("controls-close");
+const warpButtons = Array.from(document.querySelectorAll(".warp-btn[data-scene]"));
+
 window.mouseOverMenu = false;
+window.touchDirs = { left: false, right: false, up: false, down: false };
+
+function setMenuOpen(open) {
+  menu.style.display = open ? "block" : "none";
+  picBtn.setAttribute("aria-expanded", String(open));
+}
+
+window.__setActiveSceneHud = (sceneKey) => {
+  warpButtons.forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-scene") === sceneKey);
+  });
+};
+
+warpButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    setMenuOpen(false);
+    if (!gameInstance) return;
+    const targetKey = btn.getAttribute("data-scene");
+    const activeScenes = gameInstance.scene.getScenes(true);
+    const current = activeScenes[0];
+    if (!current || current.scene.key === targetKey) return;
+    if (current.cleanupBeforeSwitch) current.cleanupBeforeSwitch();
+    current.scene.switch(targetKey);
+  });
+});
 
 document.addEventListener("pointerdown", (ev) => {
-  window.mouseOverMenu = (ev.target === pic || ev.target === menu || ev.target.className === "game-menu-link");
+  const overUi = Boolean(
+    ev.target && ev.target.closest &&
+    ev.target.closest("#game-menu-container, #controls-hud, #touch-dpad")
+  );
+  window.mouseOverMenu = overUi;
+  if (!overUi && menu.style.display !== "none") {
+    setMenuOpen(false);
+  }
 });
 
-pic.addEventListener("click", () => {
-  menu.style.display = (menu.style.display === "none") ? "block" : "none";
+picBtn.addEventListener("click", () => {
+  setMenuOpen(menu.style.display === "none");
 });
+
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape" && menu.style.display !== "none") {
+    setMenuOpen(false);
+    picBtn.focus();
+  }
+});
+
+if (controlsClose && controlsHud) {
+  controlsClose.addEventListener("click", () => {
+    controlsHud.style.display = "none";
+  });
+}
+
+document.querySelectorAll(".dpad-btn[data-dir]").forEach((btn) => {
+  const dir = btn.getAttribute("data-dir");
+  const start = (ev) => { ev.preventDefault(); window.mouseOverMenu = true; window.touchDirs[dir] = true; };
+  const stop = () => { window.touchDirs[dir] = false; };
+  btn.addEventListener("pointerdown", start);
+  btn.addEventListener("pointerup", stop);
+  btn.addEventListener("pointercancel", stop);
+  btn.addEventListener("pointerleave", stop);
+});
+
+const touchAction = document.getElementById("touch-action");
+if (touchAction) {
+  touchAction.addEventListener("pointerdown", (ev) => {
+    ev.preventDefault();
+    window.mouseOverMenu = true;
+    window.dispatchEvent(new CustomEvent("trainer-action"));
+  });
+}

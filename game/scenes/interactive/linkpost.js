@@ -1,43 +1,53 @@
 import {PAL, PAL_HEX, pxText} from "../palette.js";
 
-// A signpost the player can walk up to (or tap) to open an external link
-// (GitHub, X, email, CV...). Shows a themed dialogue bubble on approach and a
-// bobbing "!" cue so it reads as interactable. ENTER (while near) or a click
-// opens the link in a new tab. Pushed into scene.signs so BaseScene.update
-// hides it on movement, like a normal sign.
+// A signpost the player can walk up to (or click) to open an external link.
+// Uses proximity-based dismissal so holding a walk key into the signpost never
+// flickers it off, and covers the full signpost + "!" cue with its click hitbox.
 export class LinkPost extends Phaser.GameObjects.Zone {
     constructor(scene, x, y, text, url, label) {
         super(scene, x, y, 32, 32);
         scene.add.existing(this).setOrigin(0, 1);
-        scene.physics.world.enable(this, 1); // static body -> player collides
+        scene.physics.world.enable(this, 1);
 
         this.url = url;
         this.activated = false;
-        const cx = Math.round(x) + 16, by = Math.round(y); // tile centre x, tile bottom y
+        this.cx = Math.round(x) + 16;
+        this.by = Math.round(y);
 
-        // --- signpost graphics (player depth is 5, so board sits behind player) ---
-        scene.add.rectangle(cx, by - 2, 4, 14, 0x6b4a2b).setOrigin(0.5, 1).setDepth(4);      // post
-        scene.add.rectangle(cx, by - 14, 26, 16, PAL.cream).setStrokeStyle(2, PAL.gold)
-            .setOrigin(0.5, 1).setDepth(4);                                                   // board
-        pxText(scene, cx, by - 27, label, 6, PAL_HEX.navy, 'center').setOrigin(0.5, 0)
-            .setDepth(5);                                                                     // label
+        // --- signpost graphics ---
+        scene.add.rectangle(this.cx, this.by - 2, 4, 14, 0x6b4a2b).setOrigin(0.5, 1).setDepth(4);
+        scene.add.rectangle(this.cx, this.by - 14, 26, 16, PAL.cream).setStrokeStyle(2, PAL.gold)
+            .setOrigin(0.5, 1).setDepth(4);
+        pxText(scene, this.cx, this.by - 27, label, 6, PAL_HEX.navy, 'center').setOrigin(0.5, 0)
+            .setDepth(5);
 
         // --- bobbing "!" cue ---
-        this.cue = pxText(scene, cx, by - 34, '!', 12, PAL_HEX.gold).setOrigin(0.5, 1)
+        this.cue = pxText(scene, this.cx, this.by - 34, '!', 12, PAL_HEX.gold).setOrigin(0.5, 1)
             .setDepth(103);
-        scene.tweens.add({ targets: this.cue, y: by - 40, duration: 480, yoyo: true,
+        scene.tweens.add({ targets: this.cue, y: this.by - 40, duration: 480, yoyo: true,
             repeat: -1, ease: 'Sine.easeInOut' });
 
-        // --- dialogue bubble (hidden until approached) ---
-        this.signText = pxText(scene, cx, by - 46, text, 8, PAL_HEX.navy, 'center')
+        // --- dialogue bubble (clamped cleanly within map bounds) ---
+        this.signText = pxText(scene, this.cx, this.by - 46, text, 8, PAL_HEX.navy, 'center')
             .setOrigin(0.5, 1).setDepth(101).setVisible(false);
-        this.signRect = scene.add.rectangle(cx, by - 46, this.signText.width + 14,
-            this.signText.height + 6, PAL.cream).setStrokeStyle(2, PAL.gold)
-            .setOrigin(0.5, 1).setDepth(100).setVisible(false);
+        const boxW = this.signText.width + 14;
+        const boxH = this.signText.height + 8;
+        const mapW = scene.map ? scene.map.widthInPixels : 1920;
+        const mapH = scene.map ? scene.map.heightInPixels : 1088;
+        const clampedX = Math.round(Phaser.Math.Clamp(this.cx, boxW / 2 + 8, mapW - boxW / 2 - 8));
+        const clampedY = Math.round(Phaser.Math.Clamp(this.by - 46, boxH + 8, mapH - 8));
+        this.signText.setPosition(clampedX, clampedY - 4);
+        this.signRect = scene.add.rectangle(clampedX, clampedY, boxW, boxH, PAL.cream)
+            .setStrokeStyle(2, PAL.gold).setOrigin(0.5, 1).setDepth(100).setVisible(false);
 
         scene.physics.add.collider(scene.player, this, () => this.activate());
-        this.setInteractive().on('pointerdown', () => {
-            window.mouseOverMenu = true; // don't also move the player
+
+        // Interactive area in Zone-local coords (0,0 = top-left of 32x32 tile):
+        // covers the bobbing "!" cue (-22), wooden board (2..18), and post (16..32).
+        this.setInteractive(new Phaser.Geom.Rectangle(-4, -22, 40, 56), Phaser.Geom.Rectangle.Contains);
+        if (this.input) this.input.cursor = 'pointer';
+        this.on('pointerdown', () => {
+            window.mouseOverMenu = true;
             this.open();
         });
     }
@@ -49,15 +59,20 @@ export class LinkPost extends Phaser.GameObjects.Zone {
         this.signText.setVisible(true);
         this.cue.setVisible(false);
         this.scene.showingSign = true;
-        this.scene.activeLink = this;      // ENTER opens this one (see base.js)
+        this.scene.activeLink = this;
     }
 
     open() {
         if (this.url) window.open(this.url, "_blank", "noopener");
     }
 
-    // called by BaseScene.update when the player moves away
-    playerMovement() { this.hideSignText(); }
+    // Dismiss smoothly once the player walks away from the signpost
+    playerMovement() {
+        const dist = Phaser.Math.Distance.Between(this.scene.player.x, this.scene.player.y, this.cx, this.by - 16);
+        if (dist > 56) {
+            this.hideSignText();
+        }
+    }
 
     hideSignText() {
         if (!this.activated) return;
@@ -65,7 +80,7 @@ export class LinkPost extends Phaser.GameObjects.Zone {
         this.signRect.setVisible(false);
         this.signText.setVisible(false);
         this.cue.setVisible(true);
-        this.scene.showingSign = false;
         if (this.scene.activeLink === this) this.scene.activeLink = null;
+        this.scene.showingSign = this.scene.signs.some(s => s.activated);
     }
 }

@@ -4,218 +4,283 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>>> himanshu bhenwal</title>
+    <title>Himanshu Bhenwal</title>
     <meta name="description"
-        content="himanshu bhenwal — machine learning engineer working on deep learning, LLMs, reinforcement learning and interpretability.">
+        content="Himanshu Bhenwal — founding ML systems engineer & researcher working on world models, simulation, 3D Gaussian splatting, neural rendering, and ML for intelligence systems.">
+    <meta name="theme-color" content="#0e0e10">
+    <meta property="og:title" content="Himanshu Bhenwal">
+    <meta property="og:description"
+        content="Founding ML systems engineer & researcher working on world models, simulation, neural rendering, and ML for intelligence systems.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="twitter_pfp.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:creator" content="@retr0jirachi">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="style.css" />
     <link rel="stylesheet" type="text/css" href="pokemon.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-    <link rel="icon" type="image/png" href="jirachi.webp">
+    <link rel="icon" type="image/jpeg" href="twitter_pfp.jpg">
     <script>
-        // apply saved theme before paint (no flash). default = dark.
         (function () { try { var t = localStorage.getItem('site-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
     </script>
 </head>
 
 <body>
-    <nav class="site-nav reveal">
-        <a href="./index.html" class="active">home</a>
-        <a href="./cv.html">cv</a>
-        <a href="./posts.html">blogs</a>
-        <a href="./reading.html">reading</a>
-        <span class="spacer"></span>
-        <a href="https://github.com/nerdlab53">github</a>
-        <a href="https://x.com/retr0jirachi">twitter</a>
-        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">🌙</button>
-    </nav>
+    <a class="skip-link" href="#main">skip to content</a>
 
-    <header class="hero reveal" style="animation-delay: 0.05s;">
-        <img src="jirachi.webp" alt="himanshu">
-        <div class="hero-text">
-            <h2>hi, i'm himanshu!</h2>
-            <p class="hero-role">machine learning engineer <span class="at">@</span> <a
-                    href="https://prudentbit.com">PrudentBit</a></p>
-            <p class="hero-role">stuck in the constant loop of learning new things and building cool stuff.</p>
-        </div>
-    </header>
+    <div class="page">
+        <nav class="top-nav" aria-label="Main navigation">
+            <a class="brand" href="./index.html">himanshu bhenwal</a>
+            <div class="nav-items">
+                <a href="./index.html" class="active" aria-current="page">home</a>
+                <a href="./posts.html">blogs</a>
+                <a href="./cv.html">cv</a>
+                <a href="./game/">trainer</a>
+                <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch to light theme">light</button>
+            </div>
+        </nav>
 
-    <hr>
+        <main id="main">
+            <header class="intro-head">
+                <img class="intro-avatar" src="twitter_pfp.jpg" alt="Himanshu Bhenwal profile picture" width="60" height="60">
+                <div>
+                    <h1 class="intro-title">Hi, I&rsquo;m Himanshu.</h1>
+                    <p class="intro-subtitle">founding ml systems engineer &amp; researcher @ Stealth</p>
+                </div>
+            </header>
 
-    <section class="reveal" style="animation-delay: 0.1s;">
-        <p>currently, i'm a machine learning engineer at <a href="https://prudentbit.com">PrudentBit</a>, where i build
-            secure document intelligence systems &mdash; PII detection &amp; redaction, multilingual NER pipelines, and
-            the hybrid ML + rule-based stack behind them.</p>
-        <p>previously, i was a researcher at <a href="https://lossfunk.com">Lossfunk</a> working on reducing compounding
-            rollout error and its induced distributional shift, and studying RL generalizability on benchmarks such as
-            <a href="https://psc-g.github.io/posts/research/rl/atari_defense/">Atari-100K</a>.
-        </p>
-        <p>i love deep learning, LLMs and world models, and am always looking to build cool projects on these &mdash; so
-            ping me on any of my socials if you'd like to collaborate on something!</p>
-    </section>
+            <section class="intro-prose" aria-label="About">
+                <p>I&rsquo;m a founding ML systems engineer &amp; researcher at a stealth startup in Bengaluru,
+                    researching world models and simulation (3D Gaussian splatting, neural rendering, and ASR) and
+                    leading ML for continual intelligence systems.</p>
+                <p>Previously, I led ML engineering at <a href="https://prudentbit.com" target="_blank"
+                        rel="noopener noreferrer">PrudentBit</a> (secure on-prem document intelligence, PII/DLP, and
+                    multilingual NER at 10k+ docs/day) and researched model-based RL at <a href="https://lossfunk.com"
+                        target="_blank" rel="noopener noreferrer">Lossfunk</a>, studying rollout error, distributional
+                    shift, and generalizability on <a
+                        href="https://psc-g.github.io/posts/research/rl/atari_defense/" target="_blank"
+                        rel="noopener noreferrer">Atari-100K</a>.</p>
+                <p>I love deep learning, LLMs, and world models, and I&rsquo;m stuck in the constant loop of learning
+                    new things and building cool stuff. Ping me on <a href="https://x.com/retr0jirachi" target="_blank"
+                        rel="noopener noreferrer">Twitter</a> or over email if you&rsquo;d like to collaborate.</p>
+            </section>
 
-    <hr>
+            <section class="section" id="now">
+                <h2 class="section-label">Now</h2>
+                <p>Current focus: world models, simulation, 3D Gaussian splatting, and neural rendering.</p>
+            </section>
 
-    <section class="reveal" style="animation-delay: 0.15s;">
-        <h3 class="section-title">now</h3>
-        <p>things i'm spending my time on:</p>
-        <ul>
-            <li>GPU programming</li>
-            <li>reinforcement learning &amp; world models</li>
-            <li>some interpretability and ai safety stuff</li>
-            <li>teaching ML and math</li>
-            <li>running small experiments on my own time &mdash; they end up on my <a
-                    href="https://github.com/nerdlab53">github</a></li>
-        </ul>
-    </section>
+            <section class="section" id="experience">
+                <div class="section-head">
+                    <h2 class="section-label">Experience</h2>
+                    <a class="section-more" href="./cv.html">full cv &rarr;</a>
+                </div>
+                <ol class="ledger">
+                    <li class="ledger-row">
+                        <span class="ledger-date">sep 2026 &mdash; now</span>
+                        <div>
+                            <p class="ledger-title">Founding ML Systems Engineer &amp; Researcher <span class="ledger-org">&middot; Stealth</span></p>
+                            <p class="ledger-desc">Researching world models and simulation (3D Gaussian splatting,
+                                neural rendering, and ASR) and leading ML for continual intelligence systems.</p>
+                        </div>
+                    </li>
+                    <li class="ledger-row">
+                        <span class="ledger-date">jan &mdash; sep 2026</span>
+                        <div>
+                            <p class="ledger-title">Lead Machine Learning Engineer <span class="ledger-org">&middot; PrudentBit</span></p>
+                            <p class="ledger-desc">Architected secure on-premises document intelligence systems for PII
+                                detection, redaction, and DLP &mdash; building multilingual NER pipelines across
+                                structured and unstructured sources (10k+ docs/day) and pairing transformers with
+                                rule-based validation.</p>
+                        </div>
+                    </li>
+                    <li class="ledger-row">
+                        <span class="ledger-date">jul 2025 &mdash; jan 2026</span>
+                        <div>
+                            <p class="ledger-title">Researcher Intern <span class="ledger-org">&middot; Lossfunk</span></p>
+                            <p class="ledger-desc">Researched model-based RL for better generalization and lower sample
+                                complexity &mdash; prototyping world models for high-dimensional environments and
+                                analyzing stability techniques for consistent long-horizon rollouts.</p>
+                        </div>
+                    </li>
+                    <li class="ledger-row">
+                        <span class="ledger-date">jun 2024 &mdash; jul 2025</span>
+                        <div>
+                            <p class="ledger-title">Machine Learning Engineer Intern <span class="ledger-org">&middot; PrudentBit</span></p>
+                            <p class="ledger-desc">Built core modules for Immunefiles-PII using hybrid ML and
+                                rule-based detection, shipping scalable production document pipelines while cutting
+                                false positives on noisy data.</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
 
-    <hr>
+            <section class="section" id="projects">
+                <div class="section-head">
+                    <h2 class="section-label">Selected Projects</h2>
+                    <a class="section-more" href="https://github.com/nerdlab53" target="_blank"
+                        rel="noopener noreferrer">github ↗</a>
+                </div>
+                <ul class="project-list">
+                    <li class="project-entry">
+                        <div class="project-head">
+                            <a class="project-name" href="https://github.com/nerdlab53/atari-pixels" target="_blank"
+                                rel="noopener noreferrer">MsPacMan with RL + VQ-VAE world models ↗</a>
+                            <span class="project-stack">Python &middot; PyTorch &middot; WandB</span>
+                        </div>
+                        <p class="project-summary">End-to-end pipeline for learning compact latent policies on Ms
+                            Pac-Man: a VQ-VAE compresses raw frames into a discrete codebook, DQN agents (with and
+                            without PER) learn directly on those latents, paired with value, world-model, and
+                            action-mapping networks for model-based planning.</p>
+                        <details class="project-notes">
+                            <summary>architecture notes &#9656;</summary>
+                            <div class="project-notes-body">RGB Frame &rarr; VQ-VAE Encoder &rarr; Discrete Codebook z_t &rarr; World Model T(z_t, a_t) + Value Net + Latent DQN (w/ PER). Includes dataset generation utilities, mixed precision, and GPU/MPS support.</div>
+                        </details>
+                    </li>
 
-    <section class="reveal" style="animation-delay: 0.2s;">
-        <h3 class="section-title">experience</h3>
-        <ul class="timeline">
-            <li>
-                <span class="role">machine learning engineer</span> <span class="org">@ PrudentBit</span>
-                <span class="when">jan 2026 &mdash; present</span>
-                <p>architecting a secure document intelligence system for PII detection &amp; redaction at enterprise
-                    scale &mdash; multilingual NER across structured and unstructured data (10k+ docs/day), pairing
-                    transformer models with rule-based validation for a ~10% F1 bump.</p>
-            </li>
-            <li>
-                <span class="role">researcher intern</span> <span class="org">@ Lossfunk</span>
-                <span class="when">jul 2025 &mdash; jan 2026</span>
-                <p>research on model-based RL for better generalization and lower sample complexity &mdash; prototyping
-                    world models for high-dimensional environments and chasing more stable long-horizon predictions.</p>
-            </li>
-            <li>
-                <span class="role">machine learning engineer intern</span> <span class="org">@ PrudentBit</span>
-                <span class="when">jun 2024 &mdash; jul 2025</span>
-                <p>built core modules of Immunefiles-PII over the last 2 years of working at PrudentBit, Immeunfiles-PII
-                    is a production system for sensitive data detection, and helped
-                    ship scalable pipelines for real-world document workloads while tightening the precision-recall
-                    tradeoff on noisy data.</p>
-            </li>
-        </ul>
-    </section>
+                    <li class="project-entry">
+                        <div class="project-head">
+                            <a class="project-name" href="https://github.com/nerdlab53/sushi-gguf" target="_blank"
+                                rel="noopener noreferrer">sushi-GGUF ↗</a>
+                            <span class="project-stack">Python &middot; llama.cpp &middot; SDXL</span>
+                        </div>
+                        <p class="project-summary">A minimalist framework for GGUF quantization of SDXL models &mdash;
+                            quantizes Stable Diffusion weights to precision levels like Q4KS, Q5KS, and Q8_0 using
+                            llama.cpp binaries.</p>
+                    </li>
 
-    <hr>
+                    <li class="project-entry">
+                        <div class="project-head">
+                            <a class="project-name" href="https://github.com/nerdlab53/paper-replication-attempts"
+                                target="_blank" rel="noopener noreferrer">Paper implementations ↗</a>
+                            <span class="project-stack">Python &middot; PyTorch &middot; WandB</span>
+                        </div>
+                        <p class="project-summary">A collection of research paper implementations built from scratch
+                            to understand the math, training dynamics, and edge cases end to end.</p>
+                    </li>
+                </ul>
+            </section>
 
-    <section class="reveal" style="animation-delay: 0.25s;">
-        <h3 class="section-title">projects</h3>
-        <div class="cards">
-            <a class="card" href="https://github.com/nerdlab53">
-                <p class="card-title"><i class="fab fa-github"></i> playing MsPacMan with RL + VQ-VAE world models</p>
-                <p>end-to-end pipeline for learning compact latent policies on Ms Pac-Man: a VQ-VAE compresses raw
-                    frames into a discrete latent space, DQN agents (with/without PER) learn directly on those latents,
-                    plus value / world-model / action-mapping nets for model-based planning.</p>
-                <div class="stack"><span>Python</span><span>PyTorch</span><span>WandB</span></div>
-            </a>
-            <a class="card" href="https://github.com/nerdlab53">
-                <p class="card-title"><i class="fab fa-github"></i> sushi-GGUF</p>
-                <p>a minimalist framework for GGUF quantization of SDXL models &mdash; quantize Stable Diffusion to
-                    precision levels like Q4KS, Q5KS and Q8_0 using llama.cpp binaries.</p>
-                <div class="stack"><span>Python</span><span>llama.cpp</span><span>SDXL</span></div>
-            </a>
-            <a class="card" href="https://github.com/nerdlab53">
-                <p class="card-title"><i class="fab fa-github"></i> paper implementations</p>
-                <p>a repo collecting several research paper implementations i've worked through &mdash; mostly
-                    reproductions to actually understand the ideas end to end.</p>
-                <div class="stack"><span>Python</span><span>PyTorch</span><span>WandB</span></div>
-            </a>
-        </div>
-    </section>
+            <section class="section" id="writing">
+                <div class="section-head">
+                    <h2 class="section-label">Writing</h2>
+                    <a class="section-more" href="./posts.html">all posts &rarr;</a>
+                </div>
+                <ul class="index-list">
+                    <li class="index-row">
+                        <span class="meta">2025.01</span>
+                        <a class="title" href="./blogs/residualstreamsblog/residualstreams.html">Residual streams in
+                            transformer models</a>
+                        <span class="meta">15 min</span>
+                    </li>
+                    <li class="index-row">
+                        <span class="meta">2025.01</span>
+                        <a class="title" href="./blogs/graduating.html">I&rsquo;ll be graduating soon</a>
+                        <span class="meta">2 min</span>
+                    </li>
+                    <li class="index-row">
+                        <span class="meta">2024</span>
+                        <a class="title" href="./mech_interp.html">A dummy&rsquo;s questions on the road to mech
+                            interp</a>
+                        <span class="meta">10 min</span>
+                    </li>
+                    <li class="index-row">
+                        <span class="meta">thread</span>
+                        <a class="title" href="https://x.com/retr0jirachi/status/1927263067278098664" target="_blank"
+                            rel="noopener noreferrer">The platonic representation hypothesis ↗</a>
+                        <span class="meta">X</span>
+                    </li>
+                </ul>
+            </section>
 
-    <hr>
+            <section class="section" id="talks">
+                <h2 class="section-label">Talks &amp; Community</h2>
+                <ul class="index-list">
+                    <li class="index-row">
+                        <span class="meta">2025.02</span>
+                        <div>
+                            <span class="title">An Introduction to Reasoning Capabilities in Language Models</span>
+                            <span class="note">IEEE BPIT</span>
+                        </div>
+                        <a class="meta" href="https://docs.google.com/presentation/d/1aCvgpWqFkEc5Bm-UIG1wm6Xn1PpbZKAUC64Tq1Wv1PA/edit?usp=sharing"
+                            target="_blank" rel="noopener noreferrer">slides ↗</a>
+                    </li>
+                    <li class="index-row">
+                        <span class="meta">2024.08</span>
+                        <div>
+                            <span class="title">IEEE Region 10 SYWLC Congress, Tokyo</span>
+                            <span class="note">Selected among 5 student volunteers in New Delhi</span>
+                        </div>
+                        <span class="meta">delegate</span>
+                    </li>
+                    <li class="index-row">
+                        <span class="meta">2024.07</span>
+                        <div>
+                            <span class="title">Transformers to Mamba</span>
+                            <span class="note">AI4Bharat, IIT Madras</span>
+                        </div>
+                        <a class="meta" href="https://www.youtube.com/watch?v=oberMf6WSsQ&t=417s" target="_blank"
+                            rel="noopener noreferrer">video ↗</a>
+                    </li>
+                    <li class="index-row">
+                        <span class="meta">2021&ndash;25</span>
+                        <div>
+                            <span class="title">Chairperson &amp; ML SIG Lead Instructor, IEEE BPIT</span>
+                            <span class="note">Mentored 80+ students, taught semester-long ML classes &amp; weekly paper
+                                reading sessions; jury member at Datadive</span>
+                        </div>
+                        <span class="meta">teaching</span>
+                    </li>
+                </ul>
+            </section>
 
-    <section class="reveal" style="animation-delay: 0.3s;">
-        <h3 class="section-title">talks &amp; community</h3>
-        <ul>
-            <li>Transformers to Mamba &mdash; AI4Bharat, IIT Madras (jul 2024) <a
-                    href="https://www.youtube.com/watch?v=oberMf6WSsQ&t=417s">watch here</a></li>
-            <li>An Introduction to Reasoning Capabilities in Language Models &mdash; IEEE BPIT (feb 2025)</li>
-            <li>chairperson, IEEE BPIT Student Branch &mdash; mentored a community of 80+ students (2021&ndash;25)</li>
-            <li>co-creator &amp; lead instructor of IEEE BPIT's SIG on ML &mdash; semester-long classes + weekly paper
-                reading sessions</li>
-            <li>jury member at Datadive: The Ultimate Datathon (IEEE WIE BPIT)</li>
-        </ul>
-    </section>
+            <section class="section" id="toolbox">
+                <h2 class="section-label">Toolbox</h2>
+                <div class="kv-table">
+                    <div class="kv-row">
+                        <span class="kv-key">languages</span>
+                        <span class="kv-val">C, C++, Python</span>
+                    </div>
+                    <div class="kv-row">
+                        <span class="kv-key">ml &amp; systems</span>
+                        <span class="kv-val">PyTorch, JAX, TensorFlow, Transformers, LangChain, LlamaIndex, FastAPI,
+                            Django, Celery</span>
+                    </div>
+                    <div class="kv-row">
+                        <span class="kv-key">data &amp; infra</span>
+                        <span class="kv-val">PostgreSQL, Redis, Docker, GitHub Actions, AWS (EC2, S3, Lambda,
+                            SageMaker), Linux, Git, Vim</span>
+                    </div>
+                </div>
+            </section>
 
-    <hr>
+            <section class="section" id="elsewhere">
+                <h2 class="section-label">Elsewhere</h2>
+                <div class="contact-row">
+                    <a href="https://x.com/retr0jirachi" target="_blank" rel="noopener noreferrer">twitter</a>
+                    <a href="https://github.com/nerdlab53" target="_blank" rel="noopener noreferrer">github</a>
+                    <a href="https://www.linkedin.com/in/retr0sushi04/" target="_blank"
+                        rel="noopener noreferrer">linkedin</a>
+                    <a href="mailto:retr0sushi.04@gmail.com">retr0sushi.04@gmail.com</a>
+                    <button type="button" class="copy-link" data-copy="@himanshuhasnoenemies."
+                        title="Click to copy Discord handle">discord: @himanshuhasnoenemies.</button>
+                </div>
+            </section>
+        </main>
 
-    <section class="reveal" style="animation-delay: 0.35s;">
-        <h3 class="section-title">writing</h3>
-        <p>i don't write much &mdash; most of what i become fascinated by, i share on my <a
-                href="https://x.com/retr0jirachi">twitter</a>. the longer pieces live on the <a href="./posts.html">blogs</a>
-            page:</p>
-        <ul>
-            <li><a href="./posts.html">residual streams in transformer models</a></li>
-            <li><a href="https://x.com/retr0jirachi/status/1927263067278098664">the platonic representation
-                    hypothesis</a></li>
-            <li><a href="./posts.html">my mech interp beginner questions</a></li>
-        </ul>
-    </section>
-
-    <hr>
-
-    <section class="reveal" style="animation-delay: 0.4s;">
-        <h3 class="section-title">toolbox</h3>
-        <ul class="tags">
-            <li>Python</li>
-            <li>C++</li>
-            <li>C</li>
-            <li>PyTorch</li>
-            <li>JAX</li>
-            <li>TensorFlow</li>
-            <li>Keras</li>
-            <li>scikit-learn</li>
-            <li>Transformers</li>
-            <li>LangChain</li>
-            <li>LlamaIndex</li>
-            <li>NumPy</li>
-            <li>Pandas</li>
-            <li>FastAPI</li>
-            <li>Django</li>
-            <li>Celery</li>
-            <li>PostgreSQL</li>
-            <li>Redis</li>
-            <li>Docker</li>
-            <li>GitHub Actions</li>
-            <li>AWS</li>
-        </ul>
-    </section>
-
-    <hr>
-
-    <section class="reveal" style="animation-delay: 0.45s;">
-        <h3 class="section-title">elsewhere</h3>
-        <ul class="links">
-            <li><span class="label">// twitter</span><a href="https://x.com/retr0jirachi">@retr0jirachi</a></li>
-            <li><span class="label">// github</span><a href="https://github.com/nerdlab53">nerdlab53</a></li>
-            <li><span class="label">// discord</span>@himanshuhasnoenemies.</li>
-            <li><span class="label">// mail</span><a href="mailto:retr0sushi.04@gmail.com">retr0sushi.04@gmail.com</a>
-            </li>
-        </ul>
-    </section>
-
-    <hr>
-
-    <footer class="site-footer reveal" style="animation-delay: 0.5s;">
-        <p>thanks for visiting!</p>
-    </footer>
+        <footer class="site-footer">
+            <p>thanks for visiting.</p>
+            <p><a href="./game/">trainer mode &rarr;</a></p>
+        </footer>
+    </div>
 
     <a class="pkmn-toggle ball-poke" href="./game/" aria-label="Enter Pokémon World — Trainer Mode"
-        title="Trainer Mode"></a>
-    <script>
-        // Cycle the ball type on each hover: poke -> great -> mega -> ultra
-        (function () {
-            var balls = ["ball-poke", "ball-great", "ball-mega", "ball-ultra"];
-            var i = 0, el = document.querySelector(".pkmn-toggle");
-            el.addEventListener("mouseenter", function () {
-                el.classList.remove(balls[i]);
-                i = (i + 1) % balls.length;
-                el.classList.add(balls[i]);
-            });
-        })();
-    </script>
+        title="Trainer Mode">
+        <span class="pkmn-label" aria-hidden="true">trainer mode</span>
+    </a>
+
     <script src="theme.js" defer></script>
 </body>
 

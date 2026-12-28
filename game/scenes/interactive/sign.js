@@ -5,50 +5,60 @@ export class Sign extends Phaser.GameObjects.Zone
 	constructor(scene, x, y, text, direction) {
 		super(scene, x, y, 32, 32);
 
-		// Add the GameObject and collider to the scene
 		scene.add.existing(this).setOrigin(0, 1);
-		scene.physics.world.enable(this, 1);  // 1 is for static body
+		scene.physics.world.enable(this, 1);
 
-		// Direction
 		this.direction = direction;
-		// Add the text and rectangle to the scene
-		let offsetX, offsetY;
-		if (direction === "up") {
-			offsetX = 17;
-			offsetY = -45;
-		} else if (direction === "down") {
-			offsetX = 17;
-			offsetY = 24;
+		this.cx = Math.round(x) + 16;
+		this.cy = Math.round(y) - 16;
+
+		let offsetX = 16, offsetY = -44;
+		if (direction === "down") {
+			offsetY = 30;
 		} else if (direction === "center") {
-			offsetX = 17;
-			offsetY = 0;
+			offsetY = -4;
 		}
-		
-		this.signText = pxText(scene, x+offsetX, y+offsetY, text, 8, PAL_HEX.navy, 'center')
+
+		// Create text first to measure, then clamp inside map bounds so corner
+		// signs (like Jirachi! at top-right or right-wall signs) never clip off-screen.
+		this.signText = pxText(scene, x + offsetX, y + offsetY, text, 8, PAL_HEX.navy, 'center')
 			.setOrigin(0.5, 1)
 			.setDepth(101)
 			.setVisible(false);
-		this.signRect = scene.add.rectangle(Math.round(x+offsetX), Math.round(y+offsetY), this.signText.width+12, this.signText.height+4, PAL.cream)
+
+		const boxW = this.signText.width + 14;
+		const boxH = this.signText.height + 8;
+		const mapW = scene.map ? scene.map.widthInPixels : 1920;
+		const mapH = scene.map ? scene.map.heightInPixels : 1088;
+		let bx = Phaser.Math.Clamp(Math.round(x + offsetX), Math.ceil(boxW / 2) + 8, mapW - Math.ceil(boxW / 2) - 8);
+		let by = Math.round(y + offsetY);
+		// Flip below the sign if drawing above would clip off the top edge of the map
+		if (by - boxH < 8) {
+			by = Math.min(mapH - 8, Math.round(y) + boxH + 14);
+		}
+		by = Phaser.Math.Clamp(by, boxH + 8, mapH - 8);
+
+		this.signText.setPosition(bx, by - 4);
+		this.signRect = scene.add.rectangle(bx, by, boxW, boxH, PAL.cream)
 			.setStrokeStyle(2, PAL.gold)
 			.setOrigin(0.5, 1)
 			.setDepth(100)
 			.setVisible(false);
-			
-		// This assumes that the hitbox for the body is the same as the empty tile image (32 x 32), see door.js if not
+
 		scene.physics.add.collider(scene.player, this, () => this.collideSign(scene.player));
 
-		// By click or touch it activates within a given distance (clickRadius)
-		this.setInteractive().on('pointerdown', this.clickSign);
-		this.clickRadius = 100;
+		this.setInteractive({ useHandCursor: true }).on('pointerdown', () => {
+			window.mouseOverMenu = true;
+			this.clickSign();
+		});
+		this.clickRadius = 110;
 		this.showByClick = false;
-
 		this.activated = false;
 	}
 
 	collideSign(player) {
 		if (!this.activated) {
 			if (this.direction === 'center') {
-				// Center hits from every direction
 				this.showSignText();
 			} else if (this.direction === 'up' && player.body.touching.up) {
 				this.showSignText();
@@ -60,10 +70,11 @@ export class Sign extends Phaser.GameObjects.Zone
 
 	clickSign() {
 		if (!this.activated) {
-			// getCenter necessary bc signs have setOrigin(0,1)
-			let distance = Phaser.Math.Distance.BetweenPoints(this.getCenter(), this.scene.player);
+			const distance = Phaser.Math.Distance.BetweenPoints(this.getCenter(), this.scene.player);
 			if (distance < this.clickRadius) {
-				if (this.scene.scene.key === 'UniversityScene') this.scene.signs.forEach((other_sign) => other_sign.hideSignText());  // So there is no clutter in the classroom
+				if (this.scene.scene.key === 'UniversityScene') {
+					this.scene.signs.forEach((other_sign) => other_sign.hideSignText());
+				}
 				this.showSignText();
 				this.showByClick = true;
 			}
@@ -73,34 +84,24 @@ export class Sign extends Phaser.GameObjects.Zone
 	showSignText() {
 		this.signRect.setVisible(true);
 		this.signText.setVisible(true);
-		this.scene.showingSign = true;  // A property of the scene, see BaseScene's update
+		this.scene.showingSign = true;
 		this.activated = true;
 	}
 
-	playerMovement(moveleft, moveright, moveup, movedown) {
-		// A check for activated is done in BaseScene before calling this
-		if (this.showByClick) {
-			// If the player activated the sign via pointerdown, then remove it only when she goes away
-			if (Phaser.Math.Distance.BetweenPoints(this.getCenter(), this.scene.player) > this.clickRadius) {
-				this.hideSignText();
-			}
-		} else {  // Otherwise, the player activated the sign via collision
-			if (moveleft || moveright) {
-				this.hideSignText();
-			} else if (this.direction === 'up' &&  movedown) {
-				this.hideSignText();
-			} else if ((this.direction === 'down' || this.direction === 'center') && !movedown) {
-				this.hideSignText();
-			}
+	playerMovement() {
+		const threshold = this.showByClick ? this.clickRadius : 58;
+		const dist = Phaser.Math.Distance.Between(this.scene.player.x, this.scene.player.y, this.cx, this.cy);
+		if (dist > threshold) {
+			this.hideSignText();
 		}
 	}
 
 	hideSignText() {
+		if (!this.activated) return;
 		this.signRect.setVisible(false);
 		this.signText.setVisible(false);
 		this.showByClick = false;
-		this.scene.showingSign = false;  // A property of the scene, see BaseScene's update
 		this.activated = false;
+		this.scene.showingSign = this.scene.signs.some(s => s.activated);
 	}
-
 }

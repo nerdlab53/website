@@ -4,10 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi there! — Himanshu Bhenwal</title>
+    <meta name="description" content="A short hello and note on what I plan to write about here.">
+    <meta name="theme-color" content="#0e0e10">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="../style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-    <link rel="icon" type="image/png" href="../jirachi.webp">
-    <title>>> hi there!</title>
+    <link rel="icon" type="image/jpeg" href="../twitter_pfp.jpg">
     <script>
         (function () {
             try { var t = localStorage.getItem('site-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { }
@@ -17,31 +22,42 @@
 </head>
 
 <body>
-    <nav class="site-nav">
-        <a href="../index.html">home</a>
-        <a href="../cv.html">cv</a>
-        <a href="../posts.html" class="active">blogs</a>
-        <a href="../reading.html">reading</a>
-        <span class="spacer"></span>
-        <a href="https://github.com/nerdlab53">github</a>
-        <a href="https://x.com/retr0jirachi">twitter</a>
-        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle light or dark theme"
-            title="Toggle theme">🌙</button>
-    </nav>
+    <a class="skip-link" href="#main">skip to content</a>
 
-    <article class="article">
-        <header class="article-head">
-            <h1>hi there!</h1>
-            <p class="article-date">posted 23rd may 2024 · ~1 min read</p>
-        </header>
-        <p>hi! i will start writing some stuff here, stuff like my thoughts on the current landscape of tech i am
-            interested in, so stay tuned!</p>
-    </article>
+    <div class="page">
+        <nav class="top-nav" aria-label="Main navigation">
+            <a class="brand" href="../index.html">himanshu bhenwal</a>
+            <div class="nav-items">
+                <a href="../index.html">home</a>
+                <a href="../posts.html" class="active" aria-current="page">blogs</a>
+                <a href="../cv.html">cv</a>
+                <a href="../game/">trainer</a>
+                <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch to light theme">light</button>
+            </div>
+        </nav>
 
-    <hr class="reader-hide">
-    <footer class="site-footer">
-        <p><a href="../posts.html">>> back to blogs</a></p>
-    </footer>
+        <main id="main">
+            <article class="article">
+                <header class="article-head">
+                    <h1>Hi there!</h1>
+                    <p class="article-date">posted 23rd may 2024 &middot; ~1 min read</p>
+                </header>
+                <p>hi! i will start writing some stuff here, stuff like my thoughts on the current landscape of tech i
+                    am interested in, so stay tuned!</p>
+
+                <nav class="article-nav reader-hide" aria-label="Article navigation">
+                    <a href="./graduating.html">&larr; i&rsquo;ll be graduating soon</a>
+                    <a href="./residualstreamsblog/residualstreams.html">residual streams in transformer models &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p><a href="../posts.html">&larr; all writing</a></p>
+            <p><a href="../index.html">home</a></p>
+        </footer>
+    </div>
+
     <script src="../theme.js" defer></script>
 </body>
 

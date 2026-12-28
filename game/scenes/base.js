@@ -1,3 +1,5 @@
+import {Jirachi, makeJirachiTexture} from './interactive/jirachi.js';
+
 export class BaseScene extends Phaser.Scene {
 
   constructor(key) {
@@ -7,117 +9,171 @@ export class BaseScene extends Phaser.Scene {
   // --------------------------------------------------------------------------------------------------
   // CREATE
   create(tilemapKey) {
-    // Force nearest-neighbour filtering on every texture (incl. the bitmap
-    // font) so nothing gets bilinear-smoothed/blurred when scaled up. pixelArt
-    // should do this, but some GPUs default the font texture to LINEAR.
-    ['TilesetImage', 'atlas', 'anims_ui', 'pixelop', 'jirachi'].forEach(k => {
+    ['TilesetImage', 'atlas', 'anims_ui', 'pixelop', 'jirachi', 'sparkle-gold', 'sparkle-mint'].forEach(k => {
       if (this.textures.exists(k)) this.textures.get(k).setFilter(Phaser.Textures.FilterMode.NEAREST);
     });
 
     // ----------------
     // MAP AND TILESET
     this.map = this.make.tilemap({key: tilemapKey});
-    // const tileset = this.map.addTilesetImage("tileset", "TilesetImage");
-    // With added margin and spacing for the extruded image:
     const tileset = this.map.addTilesetImage("tileset", "TilesetImage", 32, 32, 1, 2);
 
-    // Map layers (defined in Tiled)
     this.map.createLayer("Ground1", tileset, 0, 0);
     this.map.createLayer("Ground2", tileset, 0, 0);
     this.map.createLayer("Collision1", tileset, 0, 0);
     this.map.createLayer("Collision2", tileset, 0, 0);
-    this.map.createLayer("Above", tileset, 0, 0).setDepth(10);  // To have the "Above" layer sit on top of the player, we give it a depth.
-    // The layer with wich the player will collide
+    this.map.createLayer("Above", tileset, 0, 0).setDepth(10);
     this.LayerToCollide = this.map.createLayer("CollisionLayer", tileset, 0, 0);
-    this.LayerToCollide.setVisible(false);  // Comment out this line if you wish to see which objects the player will collide with
+    this.LayerToCollide.setVisible(false);
 
     // ----------------
-    // PLAYER
-    // Get the spawn point
-    const spawnPoint = this.map.findObject("Objects", obj => obj.name === "Spawn Point");
-    
-    // Create the player and the player animations (see player.js)
-    this.player = this.add.player(spawnPoint.x, spawnPoint.y, "atlas", "ariel-front")
+    // PLAYER & JIRACHI COMPANION (follows player into every scene!)
+    this.spawnPoint = this.map.findObject("Objects", obj => obj.name === "Spawn Point");
+    this.player = this.add.player(this.spawnPoint.x, this.spawnPoint.y, "atlas", "ariel-front");
+
+    makeJirachiTexture(this);
+    this.jirachi = new Jirachi(this, this.player);
 
     // ----------------
-    // CAMERA AND CURSORS
+    // CAMERA & CONTROLS
     const camera = this.cameras.main;
-    camera.startFollow(this.player);
-    camera.setBounds(0, 0, this.map.widthInPixels, this.map.heightInPixels);
+    camera.setBackgroundColor('#080d1a');
+    camera.startFollow(this.player, true, 0.16, 0.16);
+    this.updateCameraLayout();
+
     this.cursors = this.input.keyboard.createCursorKeys();
     this.wasd = {
       w: this.input.keyboard.addKey('W'),
       a: this.input.keyboard.addKey('A'),
       s: this.input.keyboard.addKey('S'),
       d: this.input.keyboard.addKey('D'),
-    }
+    };
 
-    // Camera resize behavior
+    this.doorCooldownUntil = this.time.now + 500;
+    this.guideDismissedAt = 0;
+
     this.scale.on('resize', this.resize, this);
 
-    // ENTER / SPACE opens the link of the signpost the player is standing at
-    const openActiveLink = () => { if (this.activeLink && !this.guideOpen) this.activeLink.open(); };
+    // ENTER / SPACE / touch A opens the active signpost link
+    const openActiveLink = () => {
+      if (this.activeLink && !this.guideOpen) this.activeLink.open();
+    };
     this.input.keyboard.on('keydown-ENTER', openActiveLink);
     this.input.keyboard.on('keydown-SPACE', openActiveLink);
+    this._onTrainerAction = () => {
+      if (!this.scene.isActive()) return;
+      if (this.guide && this.guide.visible) {
+        this.guide.hide();
+      } else {
+        openActiveLink();
+      }
+    };
+    window.addEventListener('trainer-action', this._onTrainerAction);
+
+    // M toggles background chiptune music
+    this.input.keyboard.on('keydown-M', () => {
+      if (this.musicButton) this.musicButton.clickButton(this.musicButton, this);
+    });
 
     // ----------------
     // INTERACTIVE OBJECTS
     this.signs = [];
     this.showingSign = false;
-    this.activeLink = null;   // the LinkPost the player is standing at (ENTER opens it)
+    this.activeLink = null;
     this.map.filterObjects("Objects", obj => {
+      const p = {};
+      (obj.properties || []).forEach(pr => { p[pr.name] = pr.value; });
 
-      // DOORS
       if (obj.name === 'door') {
-        this.add.door(Math.round(obj.x), Math.round(obj.y), obj.width, obj.height, obj.properties[0].value, obj.properties[1].value);
-        // last 2: destination (str) and link (bool, if true leads to a redirect)
+        this.add.door(Math.round(obj.x), Math.round(obj.y), obj.width, obj.height, p.destination, p.link);
       }
-
-      // LINK POSTS (social / CV signposts that open an external link)
       else if (obj.name === 'linkPost') {
-        const p = {}; (obj.properties || []).forEach(pr => p[pr.name] = pr.value);
         this.signs.push(this.add.linkPost(Math.round(obj.x), Math.round(obj.y), p.text, p.url, p.label));
       }
-
-      // BIGSIGNS (text that shows on the purple squares)
       else if (obj.name === 'bigSign') {
         this.bigSign = this.add.bigSign(Math.round(obj.x), Math.round(obj.y), obj.width, obj.height,
-          obj.properties[0].value, obj.properties[1].value, obj.properties[2].value, obj.properties[3].value,
-          obj.properties[4].value)
-          // last parameters are signX, signY, sm_signX, sm_signY, text
+          p.signX, p.signY, p.sm_signX, p.sm_signY, p.text);
       }
-
-      // SIGNS
       else if (obj.name === 'sign') {
-        this.signs.push(this.add.sign(obj.x, obj.y, obj.properties[1].value, obj.properties[0].value))
-        // Last parameters are the text to show and the direction of the text in relation to the object
+        this.signs.push(this.add.sign(obj.x, obj.y, p.text, p.direction));
       }
     });
 
     // ----------------
-    // JIRACHI THEME: a subtle gold wash over the world (below signs @100 and UI @105)
+    // JIRACHI THEME: subtle warm gold atmosphere wash
     this.add.rectangle(0, 0, 6000, 6000, 0xF4D03F)
       .setOrigin(0, 0).setScrollFactor(0).setDepth(50)
-      .setAlpha(0.10).setBlendMode(Phaser.BlendModes.SCREEN);
+      .setAlpha(0.08).setBlendMode(Phaser.BlendModes.SCREEN);
 
     // ----------------
     // UI BUTTONS (PLAY MUSIC AND FULLSCREEN)
-    this.musicButton = this.add.musicButton(120, 45, 'mute', 'play');
-    if (this.sys.game.device.fullscreen.available) this.fullscreenButton = this.add.fullscreenButton(180, 45, 'fullscreen', 'fullscreen2');
+    this.musicButton = this.add.musicButton(106, 42, 'mute', 'play');
+    if (this.sys.game.device.fullscreen.available) {
+      this.fullscreenButton = this.add.fullscreenButton(160, 42, 'fullscreen', 'fullscreen2');
+    }
+
+    // Sync HUD active location pill & camera fade on initial entry and every wake
+    if (window.__setActiveSceneHud) window.__setActiveSceneHud(this.scene.key);
+    this.cameras.main.fadeIn(220, 8, 13, 26);
+
+    this.events.on('wake', () => {
+      this.doorCooldownUntil = this.time.now + 700;
+      this.updateCameraLayout();
+      if (this.player && this.player.body) this.player.body.setVelocity(0);
+      if (this.jirachi) this.jirachi.snapToPlayer();
+      this.hideAllSigns();
+      if (window.__setActiveSceneHud) window.__setActiveSceneHud(this.scene.key);
+      this.cameras.main.fadeIn(220, 8, 13, 26);
+    });
+  }
+
+  // Center maps smaller than the viewport (e.g. 960x768 interiors on desktop monitors)
+  updateCameraLayout() {
+    if (!this.cameras || !this.cameras.main || !this.map) return;
+    const sw = this.scale.width;
+    const sh = this.scale.height;
+    const mw = this.map.widthInPixels;
+    const mh = this.map.heightInPixels;
+    const ox = mw < sw ? -Math.floor((sw - mw) / 2) : 0;
+    const oy = mh < sh ? -Math.floor((sh - mh) / 2) : 0;
+    this.cameras.main.setBounds(ox, oy, Math.max(mw, sw), Math.max(mh, sh));
+  }
+
+  hideAllSigns() {
+    if (this.signs) {
+      this.signs.forEach((s) => { if (s.activated) s.hideSignText(); });
+    }
+    this.showingSign = false;
+    this.activeLink = null;
+    if (this.bigSign && this.bigSign.activated) {
+      this.bigSign.forceHide();
+    }
+  }
+
+  cleanupBeforeSwitch() {
+    if (this.player && this.player.body) this.player.body.setVelocity(0);
+    if (this.guide && this.guide.visible) this.guide.hide();
+    this.hideAllSigns();
   }
 
   // ---------------------------------------------------
-  resize (gameSize, baseSize, displaySize, resolution) {
-     this.cameras.resize(gameSize.width, gameSize.height);
+  resize(gameSize) {
+    if (!this.cameras || !this.cameras.main) return;
+    this.cameras.resize(gameSize.width, gameSize.height);
+    this.updateCameraLayout();
+    if (this.bigSign && this.bigSign.activated) {
+      this.bigSign.reposition();
+    }
+    if (this.guide && this.guide.visible) {
+      this.guide.reposition();
+    }
   }
 
   collide_with_world() {
-    // Collision with the world layers. Has to come after the rest of the colliders in order for them to detect.
-    // We need to call this at the end of the children's create
+    this.physics.world.setBounds(0, 0, this.map.widthInPixels, this.map.heightInPixels);
     this.physics.add.collider(this.player, this.LayerToCollide);
     this.LayerToCollide.setCollisionBetween(40, 41);
 
-    // Set the player to collide with the world bounds
     this.player.body.setCollideWorldBounds(true);
     this.player.body.onWorldBounds = true;
   }
@@ -125,70 +181,67 @@ export class BaseScene extends Phaser.Scene {
   // --------------------------------------------------------------------------------------------------
   // UPDATE
   update(time, delta) {
+    if (this.jirachi) this.jirachi.update(time, delta);
+
+    // Pause walking while Jirachi's guide box is open
+    if (this.guideOpen) {
+      this.player.update(false, false, false, false);
+      return;
+    }
+
     let moveleft = false;
     let moveright = false;
     let moveup = false;
     let movedown = false;
 
     // ----------------
-    // MOUSE MOVEMENT
-    let pointer = this.input.activePointer;
-    if (pointer.primaryDown && !window.mouseOverMenu) {
-      // If you press the pointer outside the menu, hide it... Done here bc otherwise takes till after movement
-      // to execute this command
-      document.getElementById("game-menu").style.display = 'none';
-      // let pointerPosition = pointer.position;
-      // So that the x and y update if the camera moves and the mouse does not
-      let pointerPosition = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
+    // MOUSE MOVEMENT (with brief grace window after dismissing GuideBox)
+    const pointer = this.input.activePointer;
+    const pastGuideGrace = (time - (this.guideDismissedAt || 0)) > 240;
+    if (pointer.primaryDown && !window.mouseOverMenu && pastGuideGrace) {
+      const menuEl = document.getElementById("game-menu");
+      if (menuEl) menuEl.style.display = 'none';
+      const picBtn = document.getElementById("pic-btn");
+      if (picBtn) picBtn.setAttribute("aria-expanded", "false");
 
-      // Horizontal movement
-      if (Math.abs(pointerPosition.x - this.player.x) > 15) {  // To avoid glitching when the player hits the cursor
-        if (pointerPosition.x > this.player.x) {
-          moveright = true;
-        } else if (pointerPosition.x < this.player.x) {
-          moveleft = true;
-        }
+      const pointerPosition = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
+      if (Math.abs(pointerPosition.x - this.player.x) > 15) {
+        if (pointerPosition.x > this.player.x) moveright = true;
+        else if (pointerPosition.x < this.player.x) moveleft = true;
       }
-
-      // Vertical movement
-      if (Math.abs(pointerPosition.y - this.player.y) > 15) {  // To avoid glitching when the player hits the cursor
-        if (pointerPosition.y > this.player.y) {
-          movedown = true;
-        } else if (pointerPosition.y < this.player.y) {
-          moveup = true;
-        }
+      if (Math.abs(pointerPosition.y - this.player.y) > 15) {
+        if (pointerPosition.y > this.player.y) movedown = true;
+        else if (pointerPosition.y < this.player.y) moveup = true;
       }
     }
 
     // ----------------
-    // KEYBOARD MOVEMENT
-    // Horizontal movement
-    if (this.cursors.left.isDown || this.wasd.a.isDown) {
+    // KEYBOARD & TOUCH D-PAD MOVEMENT
+    const td = window.touchDirs || {};
+    if (this.cursors.left.isDown || this.wasd.a.isDown || td.left) {
       moveleft = true;
-    } else if (this.cursors.right.isDown || this.wasd.d.isDown) {
+    } else if (this.cursors.right.isDown || this.wasd.d.isDown || td.right) {
       moveright = true;
     }
 
-    // Vertical movement
-    if (this.cursors.up.isDown || this.wasd.w.isDown) {
+    if (this.cursors.up.isDown || this.wasd.w.isDown || td.up) {
       moveup = true;
-    } else if (this.cursors.down.isDown || this.wasd.s.isDown) {
+    } else if (this.cursors.down.isDown || this.wasd.s.isDown || td.down) {
       movedown = true;
     }
 
-    // Update player velocity and animation
     this.player.update(moveleft, moveright, moveup, movedown);
 
     // ---------------------
     // INTERACTIVE OBJECTS
-    // Hide the signs
-    if (this.showingSign && (moveleft || moveright || moveup || movedown)) {
+    if (this.showingSign) {
       this.signs.forEach((sign) => {
-        if (sign.activated) sign.playerMovement(moveleft, moveright, moveup, movedown)
+        if (sign.activated) sign.playerMovement(moveleft, moveright, moveup, movedown);
       });
     }
-    // Hide the bigSign
-    this.bigSign.hideSignText(this.player);  // Needs to be outside the conitional in case the player goes out and immediately stops moving
+    if (this.bigSign) {
+      this.bigSign.hideSignText(this.player);
+    }
   }
 
 }

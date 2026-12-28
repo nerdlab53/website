@@ -4,114 +4,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Writing — Himanshu Bhenwal</title>
+    <meta name="description"
+        content="Writing by Himanshu Bhenwal on transformer residual streams, mechanistic interpretability, and machine learning.">
+    <meta name="theme-color" content="#0e0e10">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-    <link rel="icon" type="image/png" href="jirachi.webp">
-    <title>>> blogs</title>
+    <link rel="stylesheet" type="text/css" href="pokemon.css" />
+    <link rel="icon" type="image/jpeg" href="twitter_pfp.jpg">
     <script>(function () { try { var t = localStorage.getItem('site-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { } })();</script>
 </head>
 
 <body>
-    <nav class="site-nav reveal">
-        <a href="./index.html">home</a>
-        <a href="./cv.html">cv</a>
-        <a href="./posts.html" class="active">blogs</a>
-        <a href="./reading.html">reading</a>
-        <span class="spacer"></span>
-        <a href="https://github.com/nerdlab53">github</a>
-        <a href="https://x.com/retr0jirachi">twitter</a>
-        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle light or dark theme"
-            title="Toggle theme">🌙</button>
-    </nav>
+    <a class="skip-link" href="#main">skip to content</a>
 
-    <header class="reveal" style="animation-delay: 0.05s;">
-        <h2 class="section-title">blogs</h2>
-        <p>longer pieces i've written — mostly things i became fascinated by and wanted to understand end to end. click
-            <em>read</em> to open the full article.</p>
-    </header>
-
-    <hr>
-
-    <section class="blog-grid reveal" style="animation-delay: 0.1s;">
-        <article class="blog-card">
-            <figure class="cover"><img src="./blogs/residualstreamsblog/images/image81.png" alt=""></figure>
-            <div class="body">
-                <h3 class="blog-title">residual streams in transformer models</h3>
-                <p class="blog-meta">jan 2025 · ~15 min read</p>
-                <p class="blog-excerpt">what residual streams are, why they matter for interpretability, and how
-                    attention &amp; FFN outputs accumulate into a shared communication channel across layers — worked
-                    through with a concrete "capital of France" example.</p>
-                <a class="btn read-more" href="./blogs/residualstreamsblog/residualstreams.html"
-                    data-post="./blogs/residualstreamsblog/residualstreams.html"
-                    data-title="residual streams in transformer models">read <i class="fas fa-arrow-right"></i></a>
+    <div class="page">
+        <nav class="top-nav" aria-label="Main navigation">
+            <a class="brand" href="./index.html">himanshu bhenwal</a>
+            <div class="nav-items">
+                <a href="./index.html">home</a>
+                <a href="./posts.html" class="active" aria-current="page">blogs</a>
+                <a href="./cv.html">cv</a>
+                <a href="./game/">trainer</a>
+                <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch to light theme">light</button>
             </div>
-        </article>
+        </nav>
 
-        <article class="blog-card">
-            <figure class="cover"><img src="./_ (3).jpeg" alt=""></figure>
-            <div class="body">
-                <h3 class="blog-title">a dummy's questions on the road to mech interp</h3>
-                <p class="blog-meta">2024 · ~10 min read</p>
-                <p class="blog-excerpt">beginner questions i worked through while learning mechanistic
-                    interpretability — activation vector spaces, polysemantic neurons, bigrams &amp; skip-trigrams, QK/OV
-                    circuits, and the "no privileged basis" of the residual stream.</p>
-                <a class="btn read-more" href="./mech_interp.html" data-post="./mech_interp.html"
-                    data-title="a dummy's questions on the road to mech interp">read <i
-                        class="fas fa-arrow-right"></i></a>
+        <main id="main">
+            <header>
+                <h1 class="page-title">Writing</h1>
+                <p class="page-lead">Longer notes on things I became fascinated by and wanted to understand from first
+                    principles. Shorter thoughts live on <a href="https://x.com/retr0jirachi" target="_blank"
+                        rel="noopener noreferrer">Twitter</a>.</p>
+            </header>
+
+            <div class="filter-tabs" role="group" aria-label="Filter writing by topic">
+                <button class="filter-tab active" type="button" data-blog-filter="all" aria-pressed="true">all</button>
+                <button class="filter-tab" type="button" data-blog-filter="interpretability"
+                    aria-pressed="false">interpretability</button>
+                <button class="filter-tab" type="button" data-blog-filter="personal"
+                    aria-pressed="false">personal</button>
+                <button class="filter-tab" type="button" data-blog-filter="thread"
+                    aria-pressed="false">threads</button>
             </div>
-        </article>
 
-        <article class="blog-card">
-            <div class="body">
-                <h3 class="blog-title">i'll be graduating soon</h3>
-                <p class="blog-meta">7 jan 2025 · ~2 min read</p>
-                <p class="blog-excerpt">looking back at four years of college — the robotics lab, learning ML alone when
-                    nobody else was, and the people who'll stay in my life long after. one last time.</p>
-                <a class="btn read-more" href="./blogs/graduating.html" data-post="./blogs/graduating.html"
-                    data-title="i'll be graduating soon">read <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </article>
+            <ol class="post-list">
+                <li class="post-item" data-topic="interpretability">
+                    <p class="post-meta-line">
+                        <span>jan 2025</span>
+                        <span>&middot;</span>
+                        <span>~15 min read</span>
+                        <span>&middot;</span>
+                        <span class="post-topic">interpretability</span>
+                    </p>
+                    <h2 class="post-title"><a href="./blogs/residualstreamsblog/residualstreams.html">Residual streams
+                            in transformer models</a></h2>
+                    <p class="post-excerpt">What residual streams are, why they matter for interpretability, and how
+                        attention and FFN outputs accumulate into a shared communication channel across layers &mdash;
+                        worked through with a concrete &ldquo;capital of France&rdquo; example.</p>
+                    <div class="post-links">
+                        <a href="./blogs/residualstreamsblog/residualstreams.html">read essay &rarr;</a>
+                        <a href="./blogs/residualstreamsblog/residualstreams.html" data-slug="residual-streams"
+                            data-post="./blogs/residualstreamsblog/residualstreams.html"
+                            data-title="Residual streams in transformer models">[quick view]</a>
+                    </div>
+                </li>
 
-        <article class="blog-card">
-            <div class="body">
-                <h3 class="blog-title">hi there!</h3>
-                <p class="blog-meta">23 may 2024 · ~1 min read</p>
-                <p class="blog-excerpt">a short hello and a note on what i plan to write about here — thoughts on the
-                    parts of tech i'm currently fascinated by.</p>
-                <a class="btn read-more" href="./blogs/hi-there.html" data-post="./blogs/hi-there.html"
-                    data-title="hi there!">read <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </article>
+                <li class="post-item" data-topic="interpretability">
+                    <p class="post-meta-line">
+                        <span>2024</span>
+                        <span>&middot;</span>
+                        <span>~10 min read</span>
+                        <span>&middot;</span>
+                        <span class="post-topic">mech interp</span>
+                    </p>
+                    <h2 class="post-title"><a href="./mech_interp.html">A dummy&rsquo;s questions on the road to mech
+                            interp</a></h2>
+                    <p class="post-excerpt">Beginner questions I worked through while learning mechanistic
+                        interpretability &mdash; activation vector spaces, polysemantic neurons, bigrams &amp;
+                        skip-trigrams, QK/OV circuits, and the &ldquo;no privileged basis&rdquo; of the residual stream.</p>
+                    <div class="post-links">
+                        <a href="./mech_interp.html">read essay &rarr;</a>
+                        <a href="./mech_interp.html" data-slug="mech-interp" data-post="./mech_interp.html"
+                            data-title="A dummy's questions on the road to mech interp">[quick view]</a>
+                    </div>
+                </li>
 
-        <article class="blog-card">
-            <div class="body">
-                <h3 class="blog-title">the platonic representation hypothesis</h3>
-                <p class="blog-meta">on twitter</p>
-                <p class="blog-excerpt">a thread on the platonic representation hypothesis — how models trained on
-                    different data and modalities seem to converge toward a shared statistical model of reality.</p>
-                <a class="btn read-more" href="https://x.com/retr0jirachi/status/1927263067278098664" target="_blank"
-                    rel="noopener">read on twitter <i class="fas fa-arrow-up-right-from-square"></i></a>
-            </div>
-        </article>
-    </section>
+                <li class="post-item" data-topic="personal">
+                    <p class="post-meta-line">
+                        <span>7 jan 2025</span>
+                        <span>&middot;</span>
+                        <span>~2 min read</span>
+                        <span>&middot;</span>
+                        <span class="post-topic">personal</span>
+                    </p>
+                    <h2 class="post-title"><a href="./blogs/graduating.html">I&rsquo;ll be graduating soon</a></h2>
+                    <p class="post-excerpt">Looking back at four years of college &mdash; the robotics lab, learning ML
+                        alone when nobody else was, and the people who&rsquo;ll stay in my life long after.</p>
+                    <div class="post-links">
+                        <a href="./blogs/graduating.html">read post &rarr;</a>
+                        <a href="./blogs/graduating.html" data-slug="graduating" data-post="./blogs/graduating.html"
+                            data-title="I'll be graduating soon">[quick view]</a>
+                    </div>
+                </li>
 
-    <hr>
+                <li class="post-item" data-topic="personal">
+                    <p class="post-meta-line">
+                        <span>23 may 2024</span>
+                        <span>&middot;</span>
+                        <span>~1 min read</span>
+                        <span>&middot;</span>
+                        <span class="post-topic">note</span>
+                    </p>
+                    <h2 class="post-title"><a href="./blogs/hi-there.html">Hi there!</a></h2>
+                    <p class="post-excerpt">A short hello and a note on what I plan to write about here &mdash; thoughts
+                        on the parts of tech I&rsquo;m currently fascinated by.</p>
+                    <div class="post-links">
+                        <a href="./blogs/hi-there.html">read note &rarr;</a>
+                        <a href="./blogs/hi-there.html" data-slug="hi-there" data-post="./blogs/hi-there.html"
+                            data-title="Hi there!">[quick view]</a>
+                    </div>
+                </li>
 
-    <footer class="site-footer reveal" style="animation-delay: 0.15s;">
-        <p><a href="./index.html">>> back home</a></p>
-    </footer>
+                <li class="post-item" data-topic="thread">
+                    <p class="post-meta-line">
+                        <span>twitter / X</span>
+                        <span>&middot;</span>
+                        <span class="post-topic">thread</span>
+                    </p>
+                    <h2 class="post-title"><a href="https://x.com/retr0jirachi/status/1927263067278098664"
+                            target="_blank" rel="noopener noreferrer">The platonic representation hypothesis ↗</a></h2>
+                    <p class="post-excerpt">A thread on how models trained on different data and modalities seem to
+                        converge toward a shared statistical model of reality.</p>
+                    <div class="post-links">
+                        <a href="https://x.com/retr0jirachi/status/1927263067278098664" target="_blank"
+                            rel="noopener noreferrer">open thread on X ↗</a>
+                    </div>
+                </li>
+            </ol>
+        </main>
 
-    <!-- reading modal -->
-    <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Article reader">
+        <footer class="site-footer">
+            <p><a href="./index.html">&larr; home</a></p>
+            <p><a href="./cv.html">cv &rarr;</a></p>
+        </footer>
+    </div>
+
+    <!-- quick-read modal -->
+    <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="reader-title">
         <div class="reader-backdrop"></div>
         <div class="reader-panel">
             <div class="reader-bar">
                 <span id="reader-title"></span>
-                <button class="reader-close" id="reader-close" type="button">✕ close</button>
+                <div class="reader-actions">
+                    <a class="reader-open" id="reader-open" href="#">full page ↗</a>
+                    <button class="reader-close" id="reader-close" type="button">close [esc]</button>
+                </div>
             </div>
-            <iframe id="reader-frame" title="Article" src="about:blank"></iframe>
+            <div class="reader-frame-wrap">
+                <div class="reader-loading" aria-hidden="true">loading…</div>
+                <iframe id="reader-frame" title="Article" src="about:blank"></iframe>
+            </div>
         </div>
     </div>
+
+    <a class="pkmn-toggle ball-poke" href="./game/" aria-label="Enter Pokémon World — Trainer Mode"
+        title="Trainer Mode">
+        <span class="pkmn-label" aria-hidden="true">trainer mode</span>
+    </a>
 
     <script src="theme.js" defer></script>
     <script src="blog.js" defer></script>

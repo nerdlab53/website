@@ -12368,11 +12368,6 @@
                             "name": "text",
                             "type": "string",
                             "value": "Hi! Welcome to my site!\nI'm Himanshu Bhenwal, a\nmachine learning engineer\nfrom India. Each building in\ntown is a part of my work -\nexplore! Use the menu, top\nleft, to leave the game."
-                        },
-                        {
-                            "name": "text_es",
-                            "type": "string",
-                            "value": "Hola! Bienvenidx a mi sitio!\nSoy Ariel Roff\u00e9, un\ninvestigador en filosof\u00eda de\nArgentina. Explora el mapa\npara saber m\u00e1s sobre m\u00ed. O\nusa el men\u00fa de arriba a la\nizquierda para salir del juego. "
                         }
                     ],
                     "rotation": 0,
@@ -12409,11 +12404,6 @@
                             "name": "text",
                             "type": "string",
                             "value": "About Me\n& Research"
-                        },
-                        {
-                            "name": "text_es",
-                            "type": "string",
-                            "value": "Investigaci\u00f3n"
                         }
                     ],
                     "rotation": 0,
@@ -12510,11 +12500,6 @@
                             "name": "text",
                             "type": "string",
                             "value": "Skills\n& Teaching"
-                        },
-                        {
-                            "name": "text_es",
-                            "type": "string",
-                            "value": "Formaci\u00f3n\ny Docencia"
                         }
                     ],
                     "rotation": 0,
@@ -12539,11 +12524,6 @@
                             "name": "text",
                             "type": "string",
                             "value": "Jirachi!\n*  *  *"
-                        },
-                        {
-                            "name": "text_es",
-                            "type": "string",
-                            "value": "Pikaaa"
                         }
                     ],
                     "rotation": 0,
@@ -12568,11 +12548,6 @@
                             "name": "text",
                             "type": "string",
                             "value": "Projects\n& Builds"
-                        },
-                        {
-                            "name": "text_es",
-                            "type": "string",
-                            "value": "Desarrollo\nde Software"
                         }
                     ],
                     "rotation": 0,
@@ -12597,11 +12572,6 @@
                             "name": "text",
                             "type": "string",
                             "value": "Make a wish\non a star!"
-                        },
-                        {
-                            "name": "text_es",
-                            "type": "string",
-                            "value": "Te voy a vencer,\nRival!!!"
                         }
                     ],
                     "rotation": 0,
@@ -12626,11 +12596,6 @@
                             "name": "text",
                             "type": "string",
                             "value": "Keep the\nroute clean!"
-                        },
-                        {
-                            "name": "text_es",
-                            "type": "string",
-                            "value": "Arroja la\nbasura al tacho"
                         }
                     ],
                     "rotation": 0,

@@ -4,27 +4,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV — Himanshu Bhenwal</title>
+    <meta name="description"
+        content="Curriculum vitae of Himanshu Bhenwal — Founding ML Systems Engineer & Researcher.">
+    <meta name="theme-color" content="#0e0e10">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-    <link rel="icon" type="image/png" href="__.jpeg">
-    <title>>> curriculum vitae</title>
+    <link rel="stylesheet" type="text/css" href="pokemon.css" />
+    <link rel="icon" type="image/jpeg" href="twitter_pfp.jpg">
     <script>(function () { try { var t = localStorage.getItem('site-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { } })();</script>
 </head>
 
 <body>
-    <nav class="site-nav">
-        <a href="./index.html">home</a>
-        <a href="./cv.html" class="active">cv</a>
-        <a href="./posts.html">blogs</a>
-        <a href="./reading.html">reading</a>
-        <span class="spacer"></span>
-        <a href="https://github.com/nerdlab53">github</a>
-        <a href="https://x.com/retr0jirachi">twitter</a>
-        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle light or dark theme"
-            title="Toggle theme">🌙</button>
-    </nav>
-    <h2 class="section-title">curriculum vitae</h2>
-    <iframe src="cv.pdf" width="100%" height="780px" style="border:1px solid var(--border);"></iframe>
+    <a class="skip-link" href="#main">skip to content</a>
+
+    <div class="page">
+        <nav class="top-nav" aria-label="Main navigation">
+            <a class="brand" href="./index.html">himanshu bhenwal</a>
+            <div class="nav-items">
+                <a href="./index.html">home</a>
+                <a href="./posts.html">blogs</a>
+                <a href="./cv.html" class="active" aria-current="page">cv</a>
+                <a href="./game/">trainer</a>
+                <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch to light theme">light</button>
+            </div>
+        </nav>
+
+        <main id="main">
+            <header class="cv-head">
+                <h1 class="page-title" style="margin: 0;">Curriculum Vitae</h1>
+                <div class="cv-actions">
+                    <a href="cv.pdf" download="Himanshu_Bhenwal_CV.pdf">download pdf</a>
+                    <a href="cv.pdf" target="_blank" rel="noopener noreferrer">open in new tab ↗</a>
+                </div>
+            </header>
+
+            <div class="kv-table">
+                <div class="kv-row">
+                    <span class="kv-key">current</span>
+                    <span class="kv-val">Founding ML Systems Engineer &amp; Researcher @ Stealth (sep 2026 &ndash;
+                        present)</span>
+                </div>
+                <div class="kv-row">
+                    <span class="kv-key">previous</span>
+                    <span class="kv-val">Lead MLE @ PrudentBit (jan &ndash; sep 2026) &middot; Researcher Intern @
+                        Lossfunk (jul 2025 &ndash; jan 2026) &middot; ML Intern @ PrudentBit (jun 2024 &ndash; jul
+                        2025)</span>
+                </div>
+                <div class="kv-row">
+                    <span class="kv-key">education</span>
+                    <span class="kv-val">B.Tech CSE (DS &amp; AI), Guru Gobind Singh Indraprastha University, New Delhi
+                        (2021&ndash;2025, CGPA 8.95/10)</span>
+                </div>
+            </div>
+
+            <p class="cv-mobile-hint">inline PDF preview can be limited on mobile &mdash; use <strong>download
+                    pdf</strong> or <strong>open in new tab</strong> above.</p>
+
+            <div class="cv-frame">
+                <iframe src="cv.pdf#view=FitH" title="Himanshu Bhenwal Curriculum Vitae PDF">
+                    <p>Your browser cannot display inline PDFs. <a href="cv.pdf" download>Download the CV PDF here</a>.</p>
+                </iframe>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <p><a href="./index.html">&larr; home</a></p>
+            <p><a href="https://www.linkedin.com/in/retr0sushi04/" target="_blank" rel="noopener noreferrer">linkedin ↗</a></p>
+        </footer>
+    </div>
+
+    <a class="pkmn-toggle ball-poke" href="./game/" aria-label="Enter Pokémon World — Trainer Mode"
+        title="Trainer Mode">
+        <span class="pkmn-label" aria-hidden="true">trainer mode</span>
+    </a>
+
     <script src="theme.js" defer></script>
 </body>
 
